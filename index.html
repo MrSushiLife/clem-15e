@@ -61,7 +61,7 @@ h1{font-size:clamp(32px,6.5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:
     </div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">#Clem&amp;Lisa15e · Chaque case s'ouvre le jour J, heure de Paris.</p>
+  <p class="note">#Clem&amp;Lisa15e · Chaque case s'ouvre le jour J à 7h, heure de Paris.</p>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -72,7 +72,7 @@ document.getElementById('clem').src=H.clem;
 const PAGES={1:['jour1/','La vidéo'],2:['jour2/','La question'],3:['jour3/','Le métro'],4:['jour4/','Où sont-ils ?']};
 const ORDER=[7,1,15,22,3,11,18,5,24,9,13,2,20,6,16,10,4,21,12,19,8,23,14,17];
 const COLS=['#e2523a','#1f4a9c','#00814f','#d9a400','#8a4fb0','#2f7f8f'];
-const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value||0]));
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(Date.now()-7*36e5)).map(x=>[x.type,+x.value||0]));
 const today=p.year>2026?99:(p.year===2026&&p.month===12?p.day:0);
 let seen={};try{seen=JSON.parse(localStorage.getItem('clem-avent')||'{}')}catch(e){}
 const grid=document.getElementById('grid');
@@ -86,7 +86,7 @@ function say(s){toast.textContent=s;toast.classList.add('on');clearTimeout(tt);t
 grid.addEventListener('click',e=>{
   const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
   if(n>today){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-    const d=n-Math.max(today,0);say(today?`Patience ! Cette case s'ouvre le ${n} décembre (dans ${d} jour${d>1?'s':''}).`:`Patience ! Cette case s'ouvre le ${n} décembre.`);return}
+    const d=n-Math.max(today,0);say(today?`Patience ! Cette case s'ouvre le ${n} décembre à 7h (dans ${d} jour${d>1?'s':''}).`:`Patience ! Cette case s'ouvre le ${n} décembre à 7h.`);return}
   const pg=PAGES[n];
   if(!pg){say('Cette case est encore en préparation… reviens un peu plus tard !');return}
   seen[n]=1;try{localStorage.setItem('clem-avent',JSON.stringify(seen))}catch(e){}

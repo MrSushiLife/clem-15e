@@ -18,6 +18,6 @@ p{font-weight:600;opacity:.8}
 <video src="clem-15e.mp4" controls playsinline preload="metadata"></video>
 <p>D'Asnières au 15e, en ligne L puis en ligne 12. #Clem&amp;Lisa15e</p>
 </div>
-<div id="lockAv" style="position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:#dcc49c;color:#2b211a;z-index:99;font-family:Poppins,system-ui,sans-serif"><div><h2 style="font-size:40px;margin:0 0 8px">Pas si vite !</h2><p>Cette case s'ouvre le 1 décembre.</p><p><a href="../" style="color:#2b211a">Retour au calendrier</a></p></div></div>
-<script>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value||0]));if(!(p.year>2026||(p.year===2026&&p.month===12&&p.day>=1)||location.hash==='#preview'))document.getElementById('lockAv').style.display='grid'}</script>
+<div id="lockAv" style="position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:#dcc49c;color:#2b211a;z-index:99;font-family:Poppins,system-ui,sans-serif"><div><h2 style="font-size:40px;margin:0 0 8px">Pas si vite !</h2><p>Cette case s'ouvre le 1 décembre à 7h.</p><p><a href="../" style="color:#2b211a">Retour au calendrier</a></p></div></div>
+<script>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(Date.now()-7*36e5)).map(x=>[x.type,+x.value||0]));if(!(p.year>2026||(p.year===2026&&p.month===12&&p.day>=1)||location.hash==='#preview'))document.getElementById('lockAv').style.display='grid'}</script>
 </body></html>

@@ -210,7 +210,7 @@ imgs.clem.onload=()=>{if(!S.running)draw()};draw();
 window.__test=(x)=>{reset();S.x=x;S.station=Math.min(ST.length-1,Math.floor((S.x+260)/HOP));S.t=1;for(let i=0;i<4;i++){S.obs.push({...TYPES[i],x:S.x+330+i*130,y:TYPES[i].fly?GROUND-252:GROUND-TYPES[i].h})}spawnTix();S.tix.forEach(t=>t.x-=500);draw()};
 }
 </script>
-<div id="lockAv" style="position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:#dcc49c;color:#2b211a;z-index:99;font-family:Poppins,system-ui,sans-serif"><div><h2 style="font-size:40px;margin:0 0 8px">Pas si vite !</h2><p>Cette case s'ouvre le 3 décembre.</p><p><a href="../" style="color:#2b211a">Retour au calendrier</a></p></div></div>
-<script>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value||0]));if(!(p.year>2026||(p.year===2026&&p.month===12&&p.day>=3)||location.hash==='#preview'))document.getElementById('lockAv').style.display='grid'}</script>
+<div id="lockAv" style="position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:#dcc49c;color:#2b211a;z-index:99;font-family:Poppins,system-ui,sans-serif"><div><h2 style="font-size:40px;margin:0 0 8px">Pas si vite !</h2><p>Cette case s'ouvre le 3 décembre à 7h.</p><p><a href="../" style="color:#2b211a">Retour au calendrier</a></p></div></div>
+<script>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(Date.now()-7*36e5)).map(x=>[x.type,+x.value||0]));if(!(p.year>2026||(p.year===2026&&p.month===12&&p.day>=3)||location.hash==='#preview'))document.getElementById('lockAv').style.display='grid'}</script>
 </body>
 </html>

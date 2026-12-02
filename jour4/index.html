@@ -84,11 +84,11 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <button id="again" type="button">Rejouer</button>
   </div>
 </div>
-<div class="lock" id="lock"><div><h2>Pas si vite !</h2><p>Cette case s'ouvre le 4 décembre.</p><p><a href="../">Retour au calendrier</a></p></div></div>
+<div class="lock" id="lock"><div><h2>Pas si vite !</h2><p>Cette case s'ouvre le 4 décembre à 7h.</p><p><a href="../">Retour au calendrier</a></p></div></div>
 <script>
 {
 const DAY=4;
-const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value||0]));
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(Date.now()-7*36e5)).map(x=>[x.type,+x.value||0]));
 const open=p.year>2026||(p.year===2026&&p.month===12&&p.day>=DAY)||location.hash==='#preview';
 if(!open)document.getElementById('lock').classList.add('on');
 

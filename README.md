@@ -1,6 +1,6 @@
 # Le calendrier de l'Avent de Clem
 
-Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 15e. Chaque case se déverrouille le jour J (heure de Paris).
+Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 15e. Chaque case se déverrouille le jour J à 7h (heure de Paris).
 
 - Case 1 : la vidéo
 - Case 2 : « Clem, veux-tu venir dans le 15e ? »
