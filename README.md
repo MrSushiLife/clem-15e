@@ -1,5 +1,10 @@
-# Clem, veux-tu venir dans le 15e ?
+# Le calendrier de l'Avent de Clem
 
-Petit site : une question, un OUI, et un NON qui s'enfuit.
+Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 15e. Chaque case se déverrouille le jour J (heure de Paris).
+
+- Case 1 : la vidéo
+- Case 2 : « Clem, veux-tu venir dans le 15e ? »
+- Case 3 : le jeu du métro ligne 12
+- Case 4 : Où sont-ils ? (cherche-et-trouve sur le plan du 15e)
 
 #Clem&Lisa15e
