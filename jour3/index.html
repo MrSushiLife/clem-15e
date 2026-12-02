@@ -113,7 +113,7 @@ function reset(){S={nextTrain:1500*2,bgt:{x:-1600,wait:2.5},warn:0,x:0,speed:430
 function hearts(){document.getElementById('lives').textContent='❤'.repeat(S.lives)+'♡'.repeat(3-S.lives)}
 let duckKey=false,duckBtn=false;
 function setDuck(){S.duck=(duckKey||duckBtn)}
-function jump(){if(!S.running||S.pause>0)return;if(S.jumps<2){S.vy=S.jumps?-760:-860;S.jumps++}}
+function jump(){if(!S.running||S.pause>0)return;if(S.jumps<2){S.vy=S.jumps?-820:-900;S.jumps++}}
 // obstacles: sol (sauter), bannière (se baisser), pigeon bas (se baisser), pigeon haut (ne pas sauter trop haut)
 const TYPES={
  valise:{w:62,h:52,y:()=>GROUND-52},
@@ -122,10 +122,10 @@ const TYPES={
  banniere:{w:150,h:0,y:()=>0,ceil:1},
  pigeonBas:{w:46,h:30,y:()=>GROUND-178,fly:1},
  pigeonHaut:{w:46,h:30,y:()=>GROUND-262,fly:1},
- metro:{w:420,h:150,y:()=>GROUND-150,move:260}};
+ metro:{w:420,h:150,y:()=>GROUND-150,move:480}};
 function mk(k,x){const t=TYPES[k];const o={k,...t,x};o.y=t.y();if(t.ceil){o.y=0;o.h=GROUND-150}return o}
 function spawnTrain(){
-  const lead=1.8,o=mk('metro',S.x+150+(S.speed+260)*lead);S.obs.push(o);
+  const lead=1.8,o=mk('metro',S.x+150+(S.speed+480)*lead);S.obs.push(o);
   S.next=S.x+S.speed*(lead+.6)+700;S.nextT=Math.max(S.nextT,S.x+S.speed*lead);
   S.nextTrain=S.x+HOP*(1.1+Math.random()*.7);
 }
@@ -237,7 +237,7 @@ function step(dt){
   S.speed=Math.min(720,430+S.x/40);S.x+=S.speed*dt;
   for(const o of S.obs)if(o.move)o.x-=o.move*dt;
   const b=S.bgt;if(b.wait>0){b.wait-=dt;if(b.wait<=0)b.x=-1800}else{b.x+=420*dt;if(b.x>W+60){b.wait=4+Math.random()*4}}
-  S.vy+=(S.duck&&S.y<GROUND?4200:2400)*dt;S.y+=S.vy*dt;if(S.y>=GROUND){S.y=GROUND;S.vy=0;S.jumps=0}
+  S.vy+=(S.duck&&S.y<GROUND?4200:(S.vy<0?2900:(S.jumps>=2?1300:2900)))*dt;S.y+=S.vy*dt;if(S.y>=GROUND){S.y=GROUND;S.vy=0;S.jumps=0}
   if(S.inv>0)S.inv-=dt;
   if(S.x>S.next&&S.x<GOAL-900)spawn();
   if(S.x>S.nextT&&S.x<GOAL-500)spawnTix();
@@ -257,7 +257,7 @@ function step(dt){
 function updLine(){dots.forEach((d,i)=>{d.classList.toggle('done',i<S.station);d.classList.toggle('here',i===S.station)});
   nowEl.textContent=(S.station===ST.length-1?'Arrivée : ':'Station : ')+ST[S.station]+(S.station>=10?' · 15e':'')}
 function draw(){
-  const warn=S.running&&S.obs.some(o=>o.k==='metro'&&o.x-S.x>W-40&&o.x-S.x<W+900);
+  const warn=S.running&&S.obs.some(o=>o.k==='metro'&&o.x-S.x>W-40&&o.x-S.x<W+1300);
   ctx.save();if(warn)ctx.translate(Math.sin(S.t*60)*3,Math.cos(S.t*50)*2);
   bg();stationSigns();drawBgTrain();drawTix();for(const o of S.obs)drawObs(o);drawClem();
   ctx.restore();drawWarn();
@@ -290,7 +290,7 @@ cv.addEventListener('pointermove',e=>{if(ty0!==null&&e.clientY-ty0>25&&!duckBtn)
 cv.addEventListener('pointerup',e=>{if(duckBtn){duckBtn=false;setDuck()}else jump();ty0=null});
 cv.addEventListener('pointercancel',()=>{ty0=null;duckBtn=false;setDuck()});
 const bJ=document.getElementById('bJump'),bD=document.getElementById('bDuck'),bX=document.getElementById('bDouble');
-bX.addEventListener('pointerdown',e=>{e.preventDefault();if(!S.running)return;if(S.jumps===0){jump();setTimeout(jump,190)}else jump()});
+bX.addEventListener('pointerdown',e=>{e.preventDefault();if(!S.running)return;if(S.jumps===0){jump();setTimeout(jump,150)}else jump()});
 bJ.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 bD.addEventListener('pointerdown',e=>{e.preventDefault();bD.setPointerCapture?.(e.pointerId);duckBtn=true;setDuck()});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>bD.addEventListener(ev,()=>{duckBtn=false;setDuck()}));
