@@ -6,5 +6,9 @@ Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 1
 - Case 2 : « Clem, veux-tu venir dans le 15e ? »
 - Case 3 : le jeu du métro ligne 12
 - Case 4 : Où sont-ils ? (retrouver les 5 personnages dans la foule du 15e)
+- Case 5 : Le déménagement (Tetris)
+- Case 6 : Pac-Clem dans le 15e
+- Case 7 : Le ballon de Clem (Flappy)
+- Case 8 : Le Memory de la bande (couples et lieux du 15e)
 
 #Clem&Lisa15e
