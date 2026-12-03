@@ -10,5 +10,6 @@ Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 1
 - Case 6 : Pac-Clem dans le 15e
 - Case 7 : Le ballon de Clem (Flappy)
 - Case 8 : Le Memory de la bande (couples et lieux du 15e)
+- Case 9 : Opération 15e (la vidéo de l'enlèvement)
 
 #Clem&Lisa15e
