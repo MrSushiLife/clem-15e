@@ -15,5 +15,7 @@ Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 1
 - Case 11 : Traverse Paris (Crossy Road)
 - Case 12 : Les 7 différences
 - Case 13 : L'anneau de Longchamp (vélo)
+- Case 14 : Happy Clem dans l'quinzième (vidéo)
+- Case 15 : Un max de Uno dans l'15
 
 #Clem&Lisa15e
