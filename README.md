@@ -11,5 +11,9 @@ Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 1
 - Case 7 : Le ballon de Clem (Flappy)
 - Case 8 : Le Memory de la bande (couples et lieux du 15e)
 - Case 9 : Opération 15e (la vidéo de l'enlèvement)
+- Case 10 : Grand Prix du 15e (F1, dernière voiture en piste)
+- Case 11 : Traverse Paris (Crossy Road)
+- Case 12 : Les 7 différences
+- Case 13 : L'anneau de Longchamp (vélo)
 
 #Clem&Lisa15e
