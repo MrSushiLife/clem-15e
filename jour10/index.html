@@ -122,24 +122,24 @@ function reset(){const cars=[{me:1,k:'clem',col:'#e2523a',n:'Clem',x:240,y:600,a
   AI.forEach((a,i)=>cars.push({...a,id:i+1,x:xs[i],y:ys[i],ty:ys[i],tx:xs[i],alive:1,vy:0,wob:Math.random()*6}));
   S={oils:[],cars,rows:[],t:0,scroll:0,speed:430,nextRow:1.6,crashes:[],count:3.2,rowN:0};hud()}
 function hud(){document.getElementById('left').textContent=S.cars.filter(c=>c.alive).length}
-function spawnRow(){const w=R0-L0,ng=Math.random()<.45&&S.t<40?2:1,gw=Math.max(104,146-S.t*.6),gaps=[];
+function spawnRow(){const w=R0-L0,ng=Math.random()<.3&&S.t<30?2:1,gw=Math.max(94,128-S.t*.55),gaps=[];
   for(let i=0;i<ng;i++){let g,tries=0;do{g=L0+20+Math.random()*(w-gw-40);tries++}while(tries<20&&gaps.some(q=>Math.abs(q-g)<gw+60));gaps.push(g)}
   const blocks=[];let x=L0;gaps.sort((a,b)=>a-b).forEach(g=>{if(g>x)blocks.push([x,g]);x=g+gw});if(x<R0)blocks.push([x,R0]);
   S.rows.push({y:-420,blocks,gaps:gaps.map(g=>g+gw/2),gw,kind:Math.random()<.5?'pneus':'plots'});S.rowN++;
   // décision des IA pour cette rangée
   for(const c of S.cars)if(!c.me&&c.alive){const gen=S.cars.filter(o=>!o.me&&o.alive&&!o.k).length;if(gen===0&&S.genGone==null)S.genGone=S.rowN;
-    const err=c.k?(gen>0?0:.012+(S.rowN-S.genGone)*.005):c.err+S.rowN*.0032+(S.t>70?.12:0);const r=S.rows[S.rows.length-1];
+    const err=c.k?(gen>0?0:.008+(S.rowN-S.genGone)*.0035):c.err+S.rowN*.003+(S.t>70?.12:0);const r=S.rows[S.rows.length-1];
     let best=r.gaps.reduce((a,b)=>Math.abs(b-c.x)<Math.abs(a-c.x)?b:a);
     r.plan=r.plan||{};r.plan[c.id]=Math.random()<err?best+(Math.random()<.5?-1:1)*(r.gw*.5+28):best+(Math.random()-.5)*r.gw*.3}}
 function crash(c,why){c.alive=0;S.crashes.push({x:c.x,y:c.y,t:0,col:c.col,n:c.n,why});hud()}
 function step(dt){
   if(S.count>0){S.count-=dt;return}
-  S.t+=dt;S.speed=Math.min(640,430+S.t*3.2);S.scroll+=S.speed*dt;
-  S.nextRow-=dt;if(S.nextRow<=0){spawnRow();S.nextRow=Math.max(.6,1.05-S.t*.006);if(Math.random()<.55)S.oils.push({x:L0+30+Math.random()*(R0-L0-60),y:-420-Math.random()*200,r:26+Math.random()*14})}
+  S.t+=dt;S.speed=Math.min(780,520+S.t*3.6);S.scroll+=S.speed*dt;
+  S.nextRow-=dt;if(S.nextRow<=0){spawnRow();S.nextRow=Math.max(.48,.85-S.t*.005);if(Math.random()<.75)S.oils.push({x:L0+30+Math.random()*(R0-L0-60),y:-420-Math.random()*200,r:26+Math.random()*14})}
   for(const r of S.rows)r.y+=S.speed*dt;for(const o of S.oils)o.y+=S.speed*dt;S.oils=S.oils.filter(o=>o.y<Hh+60);
   for(const c of S.cars){if(!c.alive)continue;c.slide=(c.slide||0)-dt;const boss=c.k&&c.k!=='clem'&&S.cars.some(o=>!o.me&&o.alive&&!o.k);if(!boss)for(const o of S.oils)if(Math.abs(o.x-c.x)<o.r&&Math.abs(o.y-c.y)<o.r*.7&&c.slide<=0){c.slide=.7;c.sv=(Math.random()<.5?-1:1)*(150+Math.random()*120);if(c.me)S.pop={t:0,txt:'Flaque d\'huile !'}}
     if(c.slide>0){c.x+=c.sv*dt;c.x=Math.max(L0+22,Math.min(R0-22,c.x))}}S.rows=S.rows.filter(r=>r.y<Hh+60);if(S.plans!==S.rowN){S.plans=S.rowN}
-  const me=S.cars[0];const dir=(keyR||btnR||touchDir>0?1:0)-(keyL||btnL||touchDir<0?1:0);me.x+=dir*330*dt;me.x=Math.max(L0+22,Math.min(R0-22,me.x));
+  const me=S.cars[0];const dir=(keyR||btnR||touchDir>0?1:0)-(keyL||btnL||touchDir<0?1:0);me.x+=dir*380*dt;me.x=Math.max(L0+22,Math.min(R0-22,me.x));
   for(const c of S.cars){if(c.me||!c.alive)continue;
     // vitesse relative : les IA avancent/reculent dans le peloton
     c.wob+=dt;c.ty=Math.max(90,Math.min(650,c.ty+Math.sin(c.wob*.7+c.err*40)*45*dt));
@@ -148,14 +148,16 @@ function step(dt){
     const up=S.rows.filter(r=>r.y<c.y+45&&r.plan&&r.plan[c.id]!=null).sort((a,b)=>b.y-a.y)[0];const urgent=up&&up.y>c.y-560;let tx=urgent?up.plan[c.id]:c.x;
     if(!urgent||up.y<c.y-280){for(const o of S.cars)if(o!==c&&o.alive&&Math.abs(o.y-c.y)<120&&Math.abs(o.x-tx)<58){tx=o.x+(c.x<o.x?-62:62)}
     if(Math.abs(c.y-me.y)<140&&Math.abs(tx-me.x)<64)tx=me.x+(c.x<me.x?-66:66)}
-    tx=Math.max(L0+22,Math.min(R0-22,tx));c.x+=Math.sign(tx-c.x)*Math.min(Math.abs(tx-c.x),300*dt)}
+    if(Math.abs(c.y-me.y)<125&&Math.abs(tx-me.x)<52)tx=me.x+(c.x<me.x?-56:56);
+    tx=Math.max(L0+22,Math.min(R0-22,tx));c.x+=Math.sign(tx-c.x)*Math.min(Math.abs(tx-c.x),(c.k?380:300)*dt)}
   // collisions barrières
-  for(const r of S.rows)for(const c of S.cars){if(!c.alive)continue;if(Math.abs(r.y-c.y)<52)for(const [a,b] of r.blocks)if(c.x+19>a&&c.x-19<b){crash(c,'barrière');if(c.me){end(false,'Tu as tapé les '+(r.kind==='pneus'?'pneus':'plots')+'…');return}}}
+  const prot=c=>c.k&&c.k!=='clem'&&S.cars.some(o=>!o.me&&o.alive&&!o.k);
+  for(const r of S.rows)for(const c of S.cars){if(!c.alive||prot(c))continue;if(Math.abs(r.y-c.y)<52)for(const [a,b] of r.blocks)if(c.x+19>a&&c.x-19<b){crash(c,'barrière');if(c.me){end(false,'Tu as tapé les '+(r.kind==='pneus'?'pneus':'plots')+'…');return}}}
   // collisions entre voitures
   const al=S.cars.filter(c=>c.alive);
   for(let i=0;i<al.length;i++)for(let j=i+1;j<al.length;j++){const a=al[i],b=al[j];
     if(Math.abs(a.x-b.x)<40&&Math.abs(a.y-b.y)<80){
-      if(a.me||b.me){const o=a.me?b:a,me=S.cars[0];if(me.y-o.y>62&&Math.abs(me.x-o.x)<30){crash(me);end(false,'Tu es rentré dans '+(o.k?NAMES[o.k]:'la n°'+o.n)+'…');return}crash(o,'accrochage');S.pop={t:0,txt:(o.k?NAMES[o.k]:'La n°'+o.n)+' s\'est pris ta roue !'};continue}
+      if(a.me||b.me){const o=a.me?b:a,me=S.cars[0];if(prot(o)){o.x+=o.x<me.x?-10:10;o.y=Math.min(o.y,me.y-90);o.ty=Math.min(o.ty,me.y-160);continue}if(me.y-o.y>62&&Math.abs(me.x-o.x)<30){crash(me);end(false,'Tu es rentré dans '+(o.k?NAMES[o.k]:'la n°'+o.n)+'…');return}crash(o,'accrochage');S.pop={t:0,txt:(o.k?NAMES[o.k]:'La n°'+o.n)+' s\'est pris ta roue !'};continue}
       if(!!a.k!==!!b.k){crash(a.k?b:a,'accrochage');continue}
       if(a.k&&b.k&&S.cars.some(o=>!o.me&&o.alive&&!o.k)){const d=a.x<b.x?-1:1;a.x+=d*6;b.x-=d*6;continue}
       crash(a.y>b.y?a:b,'accrochage')}}
