@@ -77,7 +77,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 </div>
 
 <div class="over" id="start"><div><h2>L'anneau de Longchamp</h2>
-  <p>Clem est dans la roue de Ben et Hub. Tape pour pédaler : doucement au début (si tu vas trop vite, tu touches la roue de devant), puis de plus en plus vite. Tiens le plus longtemps possible !</p>
+  <p>Clem est dans la roue de Ben et Hub. Tape pour pédaler : doucement au début (si tu vas trop vite, tu touches la roue de devant), puis de plus en plus vite. Dans la montée, il faut taper plus fort ; dans la descente, tu peux souffler. Tiens le plus longtemps possible !</p>
   <button id="go" type="button">En selle !</button></div></div>
 <div class="over" id="lose"><div>
   <div class="cry"><img class="cryHead" alt="Clem qui pleure"><i></i><i></i><i></i><i></i></div>
@@ -115,24 +115,26 @@ function saveBest(key,v){if(v>best){best=v;try{localStorage.setItem(key,v)}catch
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');const W=800,Hh=450,ROAD=360;
 const BK='clem13-best';loadBest(BK);const f1=v=>v.toFixed(1).replace('.',',');document.getElementById('best').textContent=best?f1(best)+' km':'–';
 let S,run=false,raf,last,taps=[];
-function reset(){S={t:0,km:0,v:28,gap:1.2,ben:0,benDrop:5.2+Math.random()*1.2,benGone:0,scroll:0,phase:0,touch:0,msg:null,msgT:0,ended:0};taps=[]}
+function reset(){S={t:0,km:0,v:28,gap:1.2,ben:0,benDrop:4.65+Math.random()*.6,sl:0,benGone:0,scroll:0,phase:0,touch:0,msg:null,msgT:0,ended:0};taps=[]}
 function tap(){if(!run)return;taps.push(performance.now())}
 function rate(){const now=performance.now();taps=taps.filter(t=>now-t<1300);return taps.length/1.3}
-function lead(){return 28+S.km*2.3}            // vitesse du groupe (km/h)
+function slopeAt(km){const p=km%3.6;return p>=1.0&&p<1.9?1:(p>=1.9&&p<2.6?-1:0)}   // +1 montée, -1 descente
+function lead(){return 28+S.km*1.5-S.sl*7}            // vitesse du groupe (km/h)
 function say(m,d=1.8){S.msg=m;S.msgT=d}
 function step(dt){
-  S.t+=dt;const r=rate();const vl=lead();
-  const draft=S.gap<3?1.15:1;let vc=(12+r*5.2)*draft;if(S.touch>0){S.touch-=dt;vc*=.55}
+  S.t+=dt;const tgt=slopeAt(S.km);if(tgt!==S.lastSl){S.lastSl=tgt;if(tgt===1)say('MONTÉE ! Tape plus fort !',2.2);else if(tgt===-1)say('DESCENTE : repose-toi un peu…',2.2)}
+  S.sl+=(tgt-S.sl)*Math.min(1,dt*2.5);const r=rate();const vl=lead();
+  const draft=S.gap<3?1.15:1;let vc=(12+r*5.2)*draft-S.sl*15;if(S.touch>0){S.touch-=dt;vc*=.55}
   S.v=vc;
   // trop vite au début : on touche la roue
   if(S.gap<.6&&vc>vl+5&&S.touch<=0){S.touch=.8;S.gap+=2.5;say('Doucement ! Tu touches la roue de '+(S.benGone?'Hub':'Ben')+' !')}
   S.gap=Math.max(.4,S.gap+(vl-vc)/3.6*dt*.9);
-  const scale=45;S.km+=vl/3600*dt*scale;S.scroll+=vl*dt*6;S.phase+=r*dt*2.2;
+  const scale=26;S.km+=vl/3600*dt*scale;S.scroll+=vl*dt*6;S.phase+=r*dt*2.2;
   if(!S.benGone&&S.km>S.benDrop){S.benGone=1;say('Ben craque ! « Allez-y sans moi… »',2.4)}
   if(S.benGone)S.ben=Math.min(1,S.ben+dt*.35);
   if(S.msgT>0)S.msgT-=dt;
   if(S.gap>25){end();return}
-  const need=vl/draft;const needR=Math.max(0,(need-12)/5.2);
+  const need=(vl+S.sl*15)/draft;const needR=Math.max(0,(need-12)/5.2);
   document.getElementById('km').textContent=f1(S.km)+' km';document.getElementById('spd').textContent=Math.round(vc)+' km/h';
   document.getElementById('gap').textContent=Math.round(S.gap)+' m';document.getElementById('cad').textContent=f1(r)+' coups/s';
   document.getElementById('me').style.width=Math.min(100,r/10*100)+'%';document.getElementById('need').style.left=Math.min(98,needR/10*100)+'%';
@@ -150,6 +152,7 @@ function bike(x,y,k,jersey,ph,lean=0){
   const im=IM[k];if(im.complete){const h=58,w=im.width*h/im.height;ctx.drawImage(im,8-w/2,-118,w,h)}
   ctx.restore()}
 function draw(){
+  ctx.save();ctx.translate(W/2,Hh/2);ctx.rotate(-S.sl*.07);ctx.scale(1.08,1.08);ctx.translate(-W/2,-Hh/2);
   const g=ctx.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#9fd3f0');g.addColorStop(1,'#d8eef7');ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
   // tribunes + moulin (lointain)
   const o1=-(S.scroll*.15)%1600;
@@ -168,6 +171,11 @@ function draw(){
   if(S.ben<1){const bx=benX0-S.ben*560;bike(bx,ROAD+6,'f4','#7cc4ff',S.phase*(1-S.ben*.6),S.ben*.4);
     if(S.benGone&&S.ben<.8){ctx.fillStyle='#7cc4ff';ctx.font='800 22px Poppins,sans-serif';ctx.textAlign='center';ctx.fillText('Pff…',bx,ROAD-140)}}
   bike(clemX,ROAD+12,'clem','#33503f',S.phase,S.touch>0?Math.sin(S.t*40)*.2:0);
+  ctx.restore();
+  // profil du parcours
+  rr(ctx,W-214,14,200,62,12,'rgba(43,33,26,.8)');ctx.fillStyle='#fff';ctx.font='800 12px Poppins,sans-serif';ctx.textAlign='left';ctx.fillText('Profil',W-204,30);
+  ctx.strokeStyle='#ffd640';ctx.lineWidth=3;ctx.beginPath();let hgt=0;for(let i=0;i<=60;i++){const km=S.km+i*.05;const sl=slopeAt(km);hgt+=sl*.9;const x=W-204+i*3,y=62-hgt;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+  ctx.fillStyle='#e2523a';ctx.beginPath();ctx.arc(W-204,62,5,0,7);ctx.fill();
   // drapeau tour
   const lap=Math.floor(S.km/3.6)+1;rr(ctx,14,14,170,40,12,'rgba(43,33,26,.8)');ctx.fillStyle='#fff';ctx.font='800 18px Poppins,sans-serif';ctx.textAlign='left';ctx.fillText('Anneau · tour '+lap,26,40);
   if(S.msg&&S.msgT>0){ctx.font='800 22px Poppins,sans-serif';const w=ctx.measureText(S.msg).width+36;rr(ctx,W/2-w/2,70,w,46,14,'rgba(43,33,26,.88)');ctx.fillStyle='#ffd640';ctx.textAlign='center';ctx.fillText(S.msg,W/2,100)}

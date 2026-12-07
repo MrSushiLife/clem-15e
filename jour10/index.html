@@ -75,7 +75,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 
 <div class="over" id="start"><div><h2>Grand Prix du 15e</h2>
   <div class="grid" id="grid"></div>
-  <p>Ta F1 avance toute seule : esquive les barrières et les autres voitures. Les autres vont se crasher une à une. Sois la dernière F1 en piste pour gagner !</p>
+  <p>Ta F1 avance toute seule : esquive les barrières, les flaques d'huile et les autres voitures. Les autres vont se crasher une à une. Sois la dernière F1 en piste pour gagner !</p>
   <button id="go" type="button">Feu vert !</button></div></div>
 <div class="over" id="lose"><div>
   <div class="cry"><img class="cryHead" alt="Clem qui pleure"><i></i><i></i><i></i><i></i></div>
@@ -112,7 +112,7 @@ function saveBest(key,v){if(v>best){best=v;try{localStorage.setItem(key,v)}catch
 
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');const W=480,Hh=720,L0=58,R0=422;
 const AI=[{k:'f4',n:'Ben',col:'#7cc4ff',err:.02},{k:'f5',n:'Hub',col:'#2b2b33',err:.015},
- {n:'7',col:'#2f8f5b',err:.07},{n:'12',col:'#e2a030',err:.08},{n:'33',col:'#8a4fb0',err:.1},{n:'44',col:'#9aa2ad',err:.07},{n:'63',col:'#2f7f8f',err:.11}];
+ {n:'7',col:'#2f8f5b',err:.03},{n:'12',col:'#e2a030',err:.035},{n:'33',col:'#8a4fb0',err:.045},{n:'44',col:'#9aa2ad',err:.03},{n:'63',col:'#2f7f8f',err:.05}];
 document.getElementById('grid').innerHTML=[{k:'clem',n:'Clem (toi)'},{k:'f4',n:'Ben'},{k:'f5',n:'Hub'}].map(p=>`<span><img src="${H[p.k]}" alt="">${p.n}</span>`).join('');
 const BK='clem10-best';loadBest(BK);const fmt=s=>s.toFixed(1).replace('.',',')+' s';
 document.getElementById('best').textContent=best?fmt(best):'–';
@@ -120,22 +120,25 @@ let S,run=false,raf,last,keyL=0,keyR=0,btnL=0,btnR=0,touchDir=0;
 function reset(){const cars=[{me:1,k:'clem',col:'#e2523a',n:'Clem',x:240,y:600,alive:1}];
   const ys=[470,470,330,330,200,200,90],xs=[130,350,180,300,120,360,240];
   AI.forEach((a,i)=>cars.push({...a,id:i+1,x:xs[i],y:ys[i],ty:ys[i],tx:xs[i],alive:1,vy:0,wob:Math.random()*6}));
-  S={cars,rows:[],t:0,scroll:0,speed:430,nextRow:1.6,crashes:[],count:3.2,rowN:0};hud()}
+  S={oils:[],cars,rows:[],t:0,scroll:0,speed:430,nextRow:1.6,crashes:[],count:3.2,rowN:0};hud()}
 function hud(){document.getElementById('left').textContent=S.cars.filter(c=>c.alive).length}
-function spawnRow(){const w=R0-L0,ng=Math.random()<.45&&S.t<40?2:1,gw=Math.max(118,150-S.t*.6),gaps=[];
+function spawnRow(){const w=R0-L0,ng=Math.random()<.45&&S.t<40?2:1,gw=Math.max(104,146-S.t*.6),gaps=[];
   for(let i=0;i<ng;i++){let g,tries=0;do{g=L0+20+Math.random()*(w-gw-40);tries++}while(tries<20&&gaps.some(q=>Math.abs(q-g)<gw+60));gaps.push(g)}
   const blocks=[];let x=L0;gaps.sort((a,b)=>a-b).forEach(g=>{if(g>x)blocks.push([x,g]);x=g+gw});if(x<R0)blocks.push([x,R0]);
   S.rows.push({y:-420,blocks,gaps:gaps.map(g=>g+gw/2),gw,kind:Math.random()<.5?'pneus':'plots'});S.rowN++;
   // décision des IA pour cette rangée
-  for(const c of S.cars)if(!c.me&&c.alive){const err=c.err+S.rowN*.004+(S.t>55?.15:0);const r=S.rows[S.rows.length-1];
+  for(const c of S.cars)if(!c.me&&c.alive){const gen=S.cars.filter(o=>!o.me&&o.alive&&!o.k).length;if(gen===0&&S.genGone==null)S.genGone=S.rowN;
+    const err=c.k?(gen>0?0:.012+(S.rowN-S.genGone)*.005):c.err+S.rowN*.0032+(S.t>70?.12:0);const r=S.rows[S.rows.length-1];
     let best=r.gaps.reduce((a,b)=>Math.abs(b-c.x)<Math.abs(a-c.x)?b:a);
     r.plan=r.plan||{};r.plan[c.id]=Math.random()<err?best+(Math.random()<.5?-1:1)*(r.gw*.5+28):best+(Math.random()-.5)*r.gw*.3}}
 function crash(c,why){c.alive=0;S.crashes.push({x:c.x,y:c.y,t:0,col:c.col,n:c.n,why});hud()}
 function step(dt){
   if(S.count>0){S.count-=dt;return}
   S.t+=dt;S.speed=Math.min(640,430+S.t*3.2);S.scroll+=S.speed*dt;
-  S.nextRow-=dt;if(S.nextRow<=0){spawnRow();S.nextRow=Math.max(.75,1.25-S.t*.006)}
-  for(const r of S.rows)r.y+=S.speed*dt;S.rows=S.rows.filter(r=>r.y<Hh+60);if(S.plans!==S.rowN){S.plans=S.rowN}
+  S.nextRow-=dt;if(S.nextRow<=0){spawnRow();S.nextRow=Math.max(.6,1.05-S.t*.006);if(Math.random()<.55)S.oils.push({x:L0+30+Math.random()*(R0-L0-60),y:-420-Math.random()*200,r:26+Math.random()*14})}
+  for(const r of S.rows)r.y+=S.speed*dt;for(const o of S.oils)o.y+=S.speed*dt;S.oils=S.oils.filter(o=>o.y<Hh+60);
+  for(const c of S.cars){if(!c.alive)continue;c.slide=(c.slide||0)-dt;const boss=c.k&&c.k!=='clem'&&S.cars.some(o=>!o.me&&o.alive&&!o.k);if(!boss)for(const o of S.oils)if(Math.abs(o.x-c.x)<o.r&&Math.abs(o.y-c.y)<o.r*.7&&c.slide<=0){c.slide=.7;c.sv=(Math.random()<.5?-1:1)*(150+Math.random()*120);if(c.me)S.pop={t:0,txt:'Flaque d\'huile !'}}
+    if(c.slide>0){c.x+=c.sv*dt;c.x=Math.max(L0+22,Math.min(R0-22,c.x))}}S.rows=S.rows.filter(r=>r.y<Hh+60);if(S.plans!==S.rowN){S.plans=S.rowN}
   const me=S.cars[0];const dir=(keyR||btnR||touchDir>0?1:0)-(keyL||btnL||touchDir<0?1:0);me.x+=dir*330*dt;me.x=Math.max(L0+22,Math.min(R0-22,me.x));
   for(const c of S.cars){if(c.me||!c.alive)continue;
     // vitesse relative : les IA avancent/reculent dans le peloton
@@ -153,6 +156,8 @@ function step(dt){
   for(let i=0;i<al.length;i++)for(let j=i+1;j<al.length;j++){const a=al[i],b=al[j];
     if(Math.abs(a.x-b.x)<40&&Math.abs(a.y-b.y)<80){
       if(a.me||b.me){const o=a.me?b:a,me=S.cars[0];if(me.y-o.y>62&&Math.abs(me.x-o.x)<30){crash(me);end(false,'Tu es rentré dans '+(o.k?NAMES[o.k]:'la n°'+o.n)+'…');return}crash(o,'accrochage');S.pop={t:0,txt:(o.k?NAMES[o.k]:'La n°'+o.n)+' s\'est pris ta roue !'};continue}
+      if(!!a.k!==!!b.k){crash(a.k?b:a,'accrochage');continue}
+      if(a.k&&b.k&&S.cars.some(o=>!o.me&&o.alive&&!o.k)){const d=a.x<b.x?-1:1;a.x+=d*6;b.x-=d*6;continue}
       crash(a.y>b.y?a:b,'accrochage')}}
   if(S.cars.filter(c=>c.alive).length===1){end(true);return}
   document.getElementById('time').textContent=fmt(S.t);
@@ -169,6 +174,7 @@ function draw(){
   const o=S.scroll%60;for(let y=-60+o;y<Hh;y+=60){ctx.fillStyle='#e2523a';ctx.fillRect(L0-22,y,14,30);ctx.fillRect(R0+8,y,14,30);ctx.fillStyle='#fff';ctx.fillRect(L0-22,y+30,14,30);ctx.fillRect(R0+8,y+30,14,30);
     ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(W/2-3,y,6,28)}
   const o2=S.scroll*.6%300;for(let y=-300+o2;y<Hh;y+=300){paper(ctx,()=>{rr(ctx,2,y,40,90,6,'#e8d8b8');rr(ctx,W-42,y+150,40,90,6,'#e8d8b8')})}
+  for(const o of S.oils){ctx.fillStyle='#1c1c22';ctx.beginPath();ctx.ellipse(o.x,o.y,o.r,o.r*.6,0,0,7);ctx.fill();ctx.fillStyle='rgba(120,160,255,.35)';ctx.beginPath();ctx.ellipse(o.x-o.r*.3,o.y-o.r*.2,o.r*.35,o.r*.15,0,0,7);ctx.fill()}
   for(const r of S.rows)for(const [a,b] of r.blocks){paper(ctx,()=>{
     if(r.kind==='pneus'){for(let x=a+12;x<b-4;x+=24){ctx.fillStyle='#1d1d20';ctx.beginPath();ctx.arc(x,r.y,12,0,7);ctx.fill();ctx.fillStyle='#e2523a';ctx.beginPath();ctx.arc(x,r.y,5,0,7);ctx.fill()}}
     else{for(let x=a+10;x<b-4;x+=22){ctx.fillStyle='#f07a20';ctx.beginPath();ctx.moveTo(x,r.y-14);ctx.lineTo(x+9,r.y+12);ctx.lineTo(x-9,r.y+12);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(x-5,r.y,10,4)}}})}

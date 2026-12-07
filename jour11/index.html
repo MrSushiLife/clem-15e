@@ -72,7 +72,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 </div>
 
 <div class="over" id="start"><div><h2>Traverse Paris !</h2>
-  <p>D'Asnières jusqu'au 15e : esquive les voitures du périph', les TGV (le feu rouge clignote avant qu'ils passent) et saute sur les rondins pour traverser la Seine. 3 vies, tu repars de la dernière pelouse.</p>
+  <p>D'Asnières jusqu'au 15e en passant par l'Étoile et le Trocadéro : esquive les voitures du périph', les TGV (le feu rouge clignote avant qu'ils passent) et saute sur les rondins pour traverser la Seine. 3 vies, tu repars de la dernière pelouse.</p>
   <button id="go" type="button">C'est parti</button></div></div>
 <div class="over" id="lose"><div>
   <div class="cry"><img class="cryHead" alt="Clem qui pleure"><i></i><i></i><i></i><i></i></div>
@@ -110,9 +110,15 @@ function saveBest(key,v){if(v>best){best=v;try{localStorage.setItem(key,v)}catch
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');const W=480,Hh=720,C=48,COLS=10;
 // niveau : du bas (Asnières) vers le haut (15e)
 const PLAN=[['g','Asnières'],['g'],['g'],['r','Avenue d\'Argenteuil',1.6,1],['r','',2.2,-1],['g'],['t','Voies SNCF'],['g'],
- ['r','Périphérique',3.2,1,'fast'],['r','',3.8,-1,'fast'],['r','',2.8,1,'fast'],['g','Porte de Clichy'],['w','La Seine',1.4,1],['w','',1.9,-1],['w','',1.2,1],['w','',2.2,-1],
- ['g','Île aux Cygnes'],['r','Quai de Grenelle',2.4,-1],['r','',1.8,1],['t','Ligne TGV'],['g'],['r','Rue de Vaugirard',2.0,1],['r','',2.6,-1],['r','',3.0,1],['g'],
- ['w','La Seine (encore !)',1.6,-1],['w','',2.3,1],['w','',1.5,-1],['g'],['t','Montparnasse'],['r','Rue du Commerce',1.8,-1],['r','',2.4,1],['f','Paris 15e'],['f'],['f']];
+ ['r','Périphérique',3.2,1,'fast'],['r','',3.8,-1,'fast'],['r','',2.8,1,'fast'],['r','',3.5,-1,'fast'],['g','Porte de Clichy'],
+ ['r','Boulevard Malesherbes',2.0,1],['r','',2.5,-1],['g'],['w','Bassin de la Villette',1.2,1],['w','',1.6,-1],['g','Parc Monceau'],
+ ['r','Place de l\'Étoile',3.0,1,'fast'],['r','',3.4,-1,'fast'],['r','',2.6,1,'fast'],['r','',3.9,-1,'fast'],['g','Arc de Triomphe'],
+ ['r','Avenue Kléber',2.2,-1],['r','',1.8,1],['g'],['t','RER C'],['g','Trocadéro'],
+ ['w','La Seine',1.4,1],['w','',1.9,-1],['w','',1.2,1],['w','',2.2,-1],['w','',1.7,1],
+ ['g','Île aux Cygnes'],['r','Quai de Grenelle',2.4,-1],['r','',1.8,1],['t','Ligne TGV'],['g','Beaugrenelle'],
+ ['r','Rue de la Convention',2.4,1],['r','',2.0,-1],['g'],['r','Rue de Vaugirard',2.0,1],['r','',2.6,-1],['r','',3.0,1],['g'],
+ ['w','La Seine (encore !)',1.6,-1],['w','',2.3,1],['w','',1.5,-1],['w','',2.0,1],['g','Parc André Citroën'],
+ ['t','Montparnasse'],['g'],['t','Encore un TGV'],['r','Rue du Commerce',1.8,-1],['r','',2.4,1],['r','',2.0,-1],['f','Paris 15e'],['f'],['f']];
 const N=PLAN.length,GOAL=N-3;
 let rows,P,S,run=false,raf,last;
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
