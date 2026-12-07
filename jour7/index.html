@@ -58,7 +58,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div class="wrap">
   <a class="back" href="../">← Le calendrier</a>
   <header><span class="day">7 déc.</span><h1>Le ballon de Clem</h1></header>
-  <p class="lead">Clem s'est accroché au ballon du Parc André Citroën. Fais-le voler entre les tours, les grues et les pigeons jusqu'au 15e.</p>
+  <p class="lead">Clem s'est accroché au ballon du Parc André Citroën. Fais-le voler entre les tours et les grues jusqu'au 15e.</p>
   <div class="prog"><div class="row"><span id="where">Départ : Asnières</span><span id="lives">❤❤❤</span></div><div class="bar"><i id="bar"></i></div></div>
   <div class="game" id="game"><canvas id="c" width="480" height="720" aria-label="Jeu : le ballon de Clem"></canvas></div>
   <button id="flap" type="button">Pschhh ! (monter)</button>
@@ -93,7 +93,7 @@ const ZONES=['Asnières','Clichy','Batignolles','Monceau','Étoile','Trocadéro'
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let S,run=false,raf,last;
 function mkObs(i){const gap=Math.max(212,GAP0-i*3),top=110+Math.random()*(GROUND-110-gap-90);
-  const kinds=['tour','grue','eiffel','immeuble','montparnasse'];return{i,x:W+80+i*SP*1.45,top,gap,kind:kinds[Math.floor(Math.random()*kinds.length)],pig:i>=3&&Math.random()<.3,passed:false}}
+  const kinds=['tour','grue','eiffel','immeuble','montparnasse'];return{i,x:W+80+i*SP*1.45,top,gap,kind:kinds[Math.floor(Math.random()*kinds.length)],pig:false,passed:false}}
 function reset(){S={x:0,y:300,vy:0,lives:3,obs:Array.from({length:N},(_,i)=>mkObs(i)),cp:0,t:0,dead:0,pause:.8,landing:0,parts:[]};hud()}
 function hud(){document.getElementById('lives').textContent='❤'.repeat(S.lives)+'♡'.repeat(3-S.lives);
   const done=S.obs.filter(o=>o.passed).length;document.getElementById('bar').style.width=(done/N*100)+'%';
