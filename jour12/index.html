@@ -77,8 +77,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
   <p class="lead">Clem est enfin dans le 15e… mais quelqu'un a trafiqué la photo. Les 7 différences sont toutes petites : ouvre l'œil !</p>
   <div class="hud"><span><b>Différences</b><span id="cnt">0 / 7</span></span><span><b>Temps</b><span id="time">0:00</span></span><span><b>Record</b><span id="best">–</span></span><button id="hintBtn" type="button" style="min-height:44px;padding:6px 14px;font-size:15px">Indice (+30 s)</button></div>
   <div class="pair">
-    <div class="pic" id="pa"><img src="diff_a.webp?v=2" alt="Clem dans le 15e, image d'origine" width="1080" height="1400"><span class="lbl">Original</span></div>
-    <div class="pic" id="pb"><img src="diff_b.webp?v=2" alt="Clem dans le 15e, image modifiée" width="1080" height="1400"><span class="lbl">Trouve les 7 erreurs</span></div>
+    <div class="pic" id="pa"><img src="diff_a.webp?v=3" alt="Clem dans le 15e, image d'origine" width="1080" height="1400"><span class="lbl">Original</span></div>
+    <div class="pic" id="pb"><img src="diff_b.webp?v=3" alt="Clem dans le 15e, image modifiée" width="1080" height="1400"><span class="lbl">Trouve les 7 erreurs</span></div>
   </div>
   <div class="list" id="list"></div>
   <p class="help">Touche une différence sur l'une ou l'autre image. Au passage, retrouve aussi où se cache la bande !</p>
@@ -118,7 +118,7 @@ let best=0;function loadBest(key){try{best=+localStorage.getItem(key)||0}catch(e
 function saveBest(key,v){if(v>best){best=v;try{localStorage.setItem(key,v)}catch(e){}return true}return false}
 
 
-const SP=[{"t": "Le r\u00e9verb\u00e8re est \u00e9teint", "x": 0.7407, "y": 0.4871, "r": 0.0463}, {"t": "Un pot de fleurs a disparu", "x": 0.5861, "y": 0.3143, "r": 0.0444}, {"t": "Le croissant est pass\u00e9 \u00e0 1,50 \u20ac", "x": 0.9556, "y": 0.8321, "r": 0.0407}, {"t": "L'autocollant de la valise a disparu", "x": 0.1704, "y": 0.91, "r": 0.0463}, {"t": "La porte est au n\u00b016", "x": 0.8333, "y": 0.5764, "r": 0.0389}, {"t": "Un pigeon s'est envol\u00e9", "x": 0.125, "y": 0.98, "r": 0.0407}, {"t": "Le n\u0153ud pap' de Hub est rouge", "x": 0.6019, "y": 0.7557, "r": 0.037}];
+const SP=[{"t": "Le r\u00e9verb\u00e8re est \u00e9teint", "x": 0.7407, "y": 0.4871, "r": 0.0463}, {"t": "Un pot de fleurs a disparu", "x": 0.5861, "y": 0.3143, "r": 0.0444}, {"t": "Le croissant est pass\u00e9 \u00e0 1,50 \u20ac", "x": 0.9556, "y": 0.8321, "r": 0.0407}, {"t": "L'autocollant de la valise a disparu", "x": 0.1704, "y": 0.91, "r": 0.0463}, {"t": "La porte est au n\u00b016", "x": 0.7981, "y": 0.5764, "r": 0.0389}, {"t": "Un pigeon s'est envol\u00e9", "x": 0.125, "y": 0.98, "r": 0.0407}, {"t": "Le n\u0153ud pap' de Hub est rouge", "x": 0.6019, "y": 0.7557, "r": 0.037}];
 const found=new Set();let t0=0,pen=0,timer;const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const BK='clem12-best';loadBest(BK);document.getElementById('best').textContent=best?fmt(best):'–';
 function el(){return Math.round((Date.now()-t0)/1000)+pen}
