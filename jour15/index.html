@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case 15 · Uno dans l'15</title>
+<title>Case 15 · Le château du 15e</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: soirée jeux entre potes, rapide et chambreuse
-   IDEA: une table de Uno vue d'en haut, cartes en carton
-   PICTURE: les 5 adversaires autour de la table, la pile au centre, la main de Clem en bas
-   COLOUR and TYPE: tapis vert, rouge/jaune/vert/bleu du Uno ; Poppins grasse
-   LAYOUT: adversaires en haut, pioche et défausse au centre, main en bas, boutons d'action */
+/* VOICE: siège de château entre potes, cartoon et explosif
+   IDEA: un château fort en carton dressé dans le 15e, une catapulte en bois
+   PICTURE: la scène de côté : catapulte à gauche, château à droite, la bande perchée
+   COLOUR and TYPE: ciel bleu, bois, pierre grise, glace bleutée, TNT rouge ; Poppins grasse
+   LAYOUT: titre, compteurs (boulets, debout), scène en grand, boutons dessous */
 
 :root{color-scheme:light dark;--bg:light-dark(#dcc49c,#3a2e22);--card:light-dark(#fbf7ee,#2a2219);--ink:light-dark(#2b211a,#f6eee0);--red:#e2523a;--yellow:#ffd640;--blue:#1f4a9c;--green:#2f8f5b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;
   background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.5px);background-size:7px 7px}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 30px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 30px}
 .back{display:inline-block;color:inherit;font-weight:600;margin-bottom:8px;text-decoration:none}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .day{background:var(--red);color:#fff;font-weight:800;border-radius:14px;padding:6px 14px;box-shadow:4px 5px 0 rgba(40,25,10,.3);transform:rotate(-3deg)}
@@ -53,82 +53,31 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.bubble,.crew img,.cry img,.cry i{animation:none}}
 
 
-.table{background:#2f6b47;border-radius:24px;padding:14px;box-shadow:8px 10px 0 rgba(40,25,10,.3);color:#fff}
-.opps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.op{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:6px 2px;transition:background .2s}
-.op img{height:52px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35))}
-.op b{font-size:13px}.op span{font-size:12px;opacity:.9}
-.op.cur{background:rgba(255,214,64,.35);box-shadow:0 0 0 3px var(--yellow) inset}
-.op.uno span{color:var(--yellow);font-weight:800}
-.mini{display:flex;margin-top:2px}.mini i{width:10px;height:15px;border-radius:2px;background:#1a1a1a;border:1px solid #fff;margin-left:-4px}
-.mid{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0 10px;flex-wrap:wrap}
-.pile{width:84px;height:124px;border-radius:12px;background:#1a1a1a;border:4px solid #fff;display:grid;place-items:center;font-weight:800;color:#ffd640;font-size:15px;box-shadow:4px 5px 0 rgba(0,0,0,.35);cursor:pointer;padding:0}
-.pile:disabled{opacity:.55;cursor:default}
-.info{min-width:120px;text-align:center;font-weight:800}
-.dot{display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;vertical-align:middle;margin-left:6px}
-.dir{font-size:30px;line-height:1}
-.card{position:relative;width:60px;height:90px;border-radius:10px;border:3px solid #fff;display:grid;place-items:center;font-weight:800;color:#fff;font-size:22px;box-shadow:3px 4px 0 rgba(0,0,0,.35);padding:0;flex:none;user-select:none}
-.card::before{content:"";position:absolute;inset:8px 6px;border-radius:50%;background:rgba(255,255,255,.92);transform:rotate(-25deg)}
-.card span{position:relative;z-index:1}
-.card.big{width:84px;height:124px;font-size:30px}
-.c-r{background:#d93b30}.c-y{background:#f2b705}.c-g{background:#2f9a4c}.c-b{background:#1f5fbf}.c-w{background:conic-gradient(#d93b30 0 25%,#f2b705 0 50%,#2f9a4c 0 75%,#1f5fbf 0)}
-.c-r span{color:#d93b30}.c-y span{color:#c69200}.c-g span{color:#2f9a4c}.c-b span{color:#1f5fbf}.c-w span{color:#222}
-.hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;min-height:96px}
-.hand .card{cursor:pointer;transition:transform .12s}
-.hand .card.ok{transform:translateY(-8px);box-shadow:0 0 0 3px var(--yellow),3px 4px 0 rgba(0,0,0,.35)}
-.hand .card.cut{animation:cutp .4s infinite alternate}
-@keyframes cutp{to{transform:translateY(-12px) scale(1.06);box-shadow:0 0 0 4px #ff6,3px 4px 0 rgba(0,0,0,.35)}}
-.hand .card .x2{position:absolute;right:-8px;top:-10px;z-index:2;background:var(--yellow);color:#2b211a;border-radius:10px;font-size:12px;padding:1px 6px;border:2px solid #2b211a;min-height:0;box-shadow:none}
-.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.bar button{min-height:52px}
-#uno{background:var(--red);color:#fff;font-size:22px}
-#pass{background:#fff}
-.log{margin-top:10px;text-align:center;font-weight:800;min-height:26px}
-.cutbar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin:6px auto 0;max-width:240px}.cutbar i{display:block;height:100%;width:0;background:var(--yellow)}
-.timer{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:10px}.timer i{display:block;height:100%;width:100%;background:#7cc4ff}
-.pick{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:25}.pick.on{display:grid}
-.pick div{background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;color:var(--ink);text-align:center}
-.pick h3{grid-column:1/-1;margin:0}
-.pick button{min-height:70px;color:#fff;font-size:18px}
-.rules{text-align:left;max-width:30em;margin:0 auto 16px;padding-left:1.2em}
-.rules li{margin:4px 0}
-@media(max-width:520px){.op img{height:40px}.card{width:50px;height:76px;font-size:18px}.card.big,.pile{width:70px;height:104px}}
+.game canvas{aspect-ratio:16/9;background:#a8d8f0;cursor:grab}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.balls{display:flex;gap:4px}.balls img{height:34px}.balls img.used{filter:grayscale(1) opacity(.35)}
+.who{display:flex;gap:4px}.who img{height:34px}.who img.out{filter:grayscale(1) opacity(.35);transform:rotate(90deg)}
 
 </style>
+<script src="matter.min.js"></script>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../">← Le calendrier</a>
-  <header><span class="day">15 déc.</span><h1>Un max de Uno dans l'15</h1></header>
-  <p class="lead">Une partie de Uno contre Lisa, Wen, Ben, Hub et Cla, avec les règles de la maison. Faut jouer vite !</p>
-  <div class="table">
-    <div class="opps" id="opps"></div>
-    <div class="mid">
-      <button class="pile" id="pile" type="button">PIOCHE</button>
-      <div class="card big" id="top"><span></span></div>
-      <div class="info"><div>Couleur<span class="dot" id="col"></span></div><div class="dir" id="dir">↻</div><div id="pending"></div></div>
-    </div>
-    <div class="log" id="log">À toi de commencer !</div>
-    <div class="cutbar" id="cutbar"><i></i></div>
-    <div class="timer"><i id="timer"></i></div>
-    <div class="hand" id="hand"></div>
-    <div class="bar"><button id="uno" type="button">UNO !</button><button id="pass" type="button" hidden>Garder et passer</button></div>
-  </div>
-  <p class="help">Touche une carte pour la jouer (le badge ×2 joue tes deux cartes identiques). Pendant la barre jaune, touche une carte identique pour <b>couper</b> !</p>
+  <header><span class="day">15 déc.</span><h1>Le château du 15e</h1></header>
+  <p class="lead">La bande s'est retranchée dans un château fort. Catapulte Clem pour tous les faire tomber : 3 boulets, pas un de plus.</p>
+  <div class="hud"><span><b>Boulets Clem</b><span class="balls" id="balls"></span></span><span><b>Encore debout</b><span class="who" id="who"></span></span></div>
+  <div class="game" id="game"><canvas id="c" width="1600" height="900" aria-label="Jeu : catapulter Clem sur le château"></canvas></div>
+  <div class="row"><button id="restart" type="button">Recommencer le niveau</button></div>
+  <p class="help">Tire Clem vers l'arrière avec le doigt ou la souris, vise, puis relâche. Fais exploser la TNT, décroche le boulet de démolition (le crochet !), lance les dominos…</p>
 </div>
 
-<div class="pick" id="pick"><div><h3>Quelle couleur ?</h3><button type="button" data-c="r" style="background:#d93b30">Rouge</button><button type="button" data-c="y" style="background:#f2b705;color:#2b211a">Jaune</button><button type="button" data-c="g" style="background:#2f9a4c">Vert</button><button type="button" data-c="b" style="background:#1f5fbf">Bleu</button></div></div>
-<div class="over" id="start"><div><h2>Un max de Uno dans l'15</h2>
-  <ol class="rules"><li>Règles du Uno de base, contre Lisa, Wen, Ben, Hub et Cla.</li>
-  <li><b>Couper</b> : quand une carte exactement identique à la tienne est posée, tu peux la jouer aussitôt, même si ce n'est pas ton tour (y compris sur un +4). Ensuite, c'est au joueur après toi.</li>
-  <li>Une seule carte à la fois, sauf si tu as <b>deux cartes identiques</b>.</li>
-  <li>Après avoir pris un +2 ou un +4, tu ne joues pas.</li>
-  <li>Si tu pioches parce que tu ne peux pas jouer, tu peux poser la carte piochée.</li>
-  <li>Il faut jouer vite (10 secondes), et dire <b>UNO</b> quand il te reste une carte !</li></ol>
-  <button id="go" type="button">Distribuer</button></div></div>
+<div class="over" id="start"><div><h2>Le château du 15e</h2>
+  <p>La bande s'est retranchée dans un château fort. Tu as <b>3 boulets Clem</b> pour faire tomber les 5. Pense aux réactions en chaîne : TNT, dominos, boulet de démolition retenu par un crochet, grosse pierre en équilibre… Compliqué, mais pas infaisable !</p>
+  <button id="go" type="button">À l'attaque !</button></div></div>
 <div class="over" id="lose"><div>
   <div class="cry"><img class="cryHead" alt="Clem qui pleure"><i></i><i></i><i></i><i></i></div>
-  <h2 id="loseTitle">Perdu…</h2>
+  <h2 id="loseTitle">Le château tient bon…</h2>
   <p id="loseTxt"></p>
   <button id="retry" type="button">Recommencer</button>
 </div></div>
@@ -159,106 +108,144 @@ let best=0;function loadBest(key){try{best=+localStorage.getItem(key)||0}catch(e
 function saveBest(key,v){if(v>best){best=v;try{localStorage.setItem(key,v)}catch(e){}return true}return false}
 
 
-const PL=[{k:'clem',n:'Clem'},{k:'f1',n:'Lisa'},{k:'f2',n:'Wen'},{k:'f4',n:'Ben'},{k:'f5',n:'Hub'},{k:'f3',n:'Cla'}];
-const COL={r:'rouge',y:'jaune',g:'vert',b:'bleu'},CC={r:'#d93b30',y:'#f2b705',g:'#2f9a4c',b:'#1f5fbf'};
-const LBL={skip:'⊘',rev:'⇄','+2':'+2',wild:'★','+4':'+4'};
-let G=null,run=false,humanResolve=null,cutResolve=null,timerT=null,gameId=0;
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function newDeck(){const d=[];for(const c of 'rygb'){d.push({c,v:'0'});for(const v of ['1','2','3','4','5','6','7','8','9','skip','rev','+2'])d.push({c,v},{c,v})}
-  for(let i=0;i<4;i++)d.push({c:'w',v:'wild'},{c:'w',v:'+4'});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
-const same=(a,b)=>a.c===b.c&&a.v===b.v;
-function canPlay(c){const t=G.top;return c.c==='w'||c.c===G.color||c.v===t.v}
-function draw(p,n){for(let i=0;i<n;i++){if(!G.deck.length){const top=G.disc.pop();G.deck=G.disc.map(c=>c.c==='w'?{c:'w',v:c.v}:c);G.disc=[top];for(let i=G.deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.deck[i],G.deck[j]]=[G.deck[j],G.deck[i]]}}
-  if(G.deck.length)G.hands[p].push(G.deck.pop())}if(p===0)G.unoCalled=false}
-const nxt=(p,k=1)=>((p+G.dir*k)%6+6)%6;
-function cardHTML(c,cls=''){const lab=LBL[c.v]||c.v;return `<span>${lab}</span>`}
-function setLog(s){document.getElementById('log').textContent=s}
-function render(){
-  document.getElementById('opps').innerHTML=PL.slice(1).map((p,i)=>{const n=G.hands[i+1].length;return `<div class="op${G.turn===i+1?' cur':''}${n===1?' uno':''}"><img src="${H[p.k]}" alt=""><b>${p.n}</b><span>${n===1?'UNO !':n+' cartes'}</span><div class="mini">${'<i></i>'.repeat(Math.min(n,8))}</div></div>`}).join('');
-  const t=document.getElementById('top');t.className='card big c-'+(G.top.c==='w'?'w':G.top.c);t.innerHTML=cardHTML(G.top);
-  document.getElementById('col').style.background=CC[G.color];document.getElementById('dir').textContent=G.dir>0?'↻':'↺';
-  document.getElementById('pending').textContent=G.pend?'+'+G.pend+' en attente':'';
-  const my=G.turn===0&&G.phase==='turn';const cutOk=G.phase==='cut'&&G.cutFrom!==0;
-  const h=G.hands[0];
-  document.getElementById('hand').innerHTML=h.map((c,i)=>{const dup=h.findIndex((d,j)=>j!==i&&same(d,c))>=0;const ok=my&&(G.drawn==null?canPlay(c):i===G.drawn);const cut=cutOk&&same(c,G.top);
-    return `<button type="button" class="card c-${c.c==='w'?'w':c.c}${ok?' ok':''}${cut?' cut':''}" data-i="${i}" aria-label="${c.v} ${COL[c.c]||''}">${cardHTML(c)}${dup&&ok&&G.drawn==null?'<b class="x2" data-two="1">×2</b>':''}</button>`}).join('');
-  document.getElementById('pile').disabled=!(my&&G.drawn==null);
-  document.getElementById('pass').hidden=!(my&&G.drawn!=null);
-  document.getElementById('uno').style.visibility=h.length<=2?'visible':'hidden';
+const {Engine,Bodies,Body,Composite,Constraint,Events,Vector}=Matter;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');const W=1600,Hh=900,GY=840;
+const SLING={x:210,y:600},MAXP=150,VMAX=23;
+const FR=[{k:'f1',n:'Lisa'},{k:'f2',n:'Wen'},{k:'f4',n:'Ben'},{k:'f5',n:'Hub'},{k:'f3',n:'Cla'}];
+let E,world,S,run=false,raf;
+function mat(type){return{wood:{c:'#c98a4a',d:.0012,brk:15},stone:{c:'#9aa2ad',d:.004,brk:999},ice:{c:'#bfe6f5',d:.0009,brk:7},tnt:{c:'#d93b30',d:.0012,brk:999}}[type]}
+function block(x,y,w,h,type,ang=0){const m=mat(type);const b=Bodies.rectangle(x,y,w,h,{density:m.d,friction:.8,restitution:.05,angle:ang,chamfer:{radius:3}});b.kind=type;b.w=w;b.h=h;b.brk=m.brk;Composite.add(world,b);return b}
+function friend(i,x,y){const b=Bodies.circle(x,y,30,{density:.0015,friction:.9,restitution:.1});b.kind='friend';b.fi=i;b.y0=y;Composite.add(world,b);S.friends.push(b);return b}
+function build(){
+  E=Engine.create();world=E.world;E.gravity.y=1;
+  S={friends:[],out:new Set(),shots:3,ball:null,drag:null,state:'aim',settle:0,fx:[],msg:null,msgT:0,t:0,trail:[]};
+  const ground=Bodies.rectangle(W/2+400,GY+60,3200,120,{isStatic:true,friction:1});ground.kind='ground';Composite.add(world,ground);
+  // --- Tour gauche (pierre + bois) : Lisa en haut
+  block(930,GY-50,40,100,'stone');block(1030,GY-50,40,100,'stone');block(980,GY-112,160,24,'wood');
+  block(940,GY-174,30,100,'wood');block(1020,GY-174,30,100,'wood');block(980,GY-236,150,24,'wood');
+  block(980,GY-270,44,44,'ice');friend(0,980,GY-322);
+  // TNT au pied de la tour gauche, entre les piliers
+  const t1=block(980,GY-30,56,56,'tnt');
+  // --- Cadre central : Wen sur la poutre
+  block(1120,GY-90,30,180,'wood');block(1240,GY-90,30,180,'wood');block(1180,GY-192,190,24,'wood');friend(1,1180,GY-234);
+  // dominos qui partent du cadre vers Cla
+  for(let i=0;i<5;i++)block(1290+i*42,GY-70,16,140,'wood');
+  block(1520,GY-40,80,80,'stone');friend(4,1520,GY-112);   // Cla sur son piédestal
+  // --- Grande tour de droite (pierre/glace) : Ben tout en haut
+  block(1380,GY-280,36,120,'stone');block(1470,GY-280,36,120,'stone');
+  // socle de la grande tour : un grand plateau de pierre posé sur deux murs
+  const s1=Bodies.rectangle(1425,GY-215,200,22,{isStatic:true});s1.kind='steel';Composite.add(world,s1);
+  block(1340,GY-180,24,90,'wood');
+  block(1425,GY-352,150,22,'wood');block(1395,GY-400,30,74,'ice');block(1455,GY-400,30,74,'ice');block(1425,GY-448,130,22,'wood');friend(2,1425,GY-490);
+  // --- Corniche haute à droite : grosse pierre en équilibre + Hub
+  const ledge=Bodies.rectangle(1500,GY-560,220,26,{isStatic:true});ledge.kind='steel';Composite.add(world,ledge);
+  const boulder=Bodies.circle(1405,GY-612,30,{density:.006,friction:.4,restitution:.1});boulder.kind='boulder';Composite.add(world,boulder);
+  friend(3,1530,GY-603);block(1580,GY-610,16,74,'wood');
+  const t2=block(1470,GY-596,40,40,'tnt');
+  // --- Boulet de démolition retenu par un crochet
+  const piv={x:1240,y:70};const wb=Bodies.circle(1010,330,44,{density:.01,frictionAir:.0005,restitution:.2});wb.kind='wball';Composite.add(world,wb);
+  S.rope=Constraint.create({pointA:piv,bodyB:wb,length:Math.hypot(1010-piv.x,330-piv.y),stiffness:1});
+  const hook=Bodies.circle(870,300,22,{isStatic:true,isSensor:true});hook.kind='hook';Composite.add(world,hook);
+  S.hold=Constraint.create({bodyA:hook,bodyB:wb,length:Math.hypot(1010-870,30),stiffness:.9});
+  Composite.add(world,[S.rope,S.hold]);S.hook=hook;S.wb=wb;S.piv=piv;
+  // écran de départ : un mur de pierre basse pour protéger le bas
+  block(780,GY-30,40,60,'stone');
+  Events.on(E,'collisionStart',ev=>{for(const p of ev.pairs)onHit(p.bodyA,p.bodyB,p)});
+  newBall();
 }
-function chooseColor(p){if(p!==0){const cnt={r:0,y:0,g:0,b:0};G.hands[p].forEach(c=>{if(cnt[c.c]!=null)cnt[c.c]++});return Promise.resolve(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0])}
-  return new Promise(res=>{const pk=document.getElementById('pick');pk.classList.add('on');pk.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{pk.classList.remove('on');res(b.dataset.c)})})}
-async function put(p,idxs){ // pose une ou deux cartes identiques
-  const id=gameId;idxs.sort((a,b)=>b-a);const cards=idxs.map(i=>G.hands[p].splice(i,1)[0]);
-  for(const c of cards){G.disc.push(c);G.top=c;if(c.v==='skip')G.skip++;if(c.v==='rev')G.dir*=-1;if(c.v==='+2')G.pend+=2;if(c.v==='+4')G.pend+=4}
-  if(cards[0].c!=='w')G.color=cards[0].c;else{render();G.color=await chooseColor(p);if(id!==gameId)return}
-  G.last=p;render();
-  if(G.hands[p].length===1&&p!==0){if(Math.random()<.9)toastUno(PL[p].n)}
-  if(G.hands[p].length===0){finish(p);return}
+function newBall(){if(S.shots<=0)return;const b=Bodies.circle(SLING.x,SLING.y,30,{density:.006,friction:.5,restitution:.25,frictionAir:0});b.kind='clem';Composite.add(world,b);S.ball=b;S.state='aim';S.trail=[];hud()}
+function relSpeed(a,b){return Vector.magnitude(Vector.sub(a.velocity,b.velocity))}
+function explode(t){if(t.dead)return;t.dead=1;Composite.remove(world,t);S.fx.push({x:t.position.x,y:t.position.y,t:0,r:0});say('BOUM !');
+  for(const b of Composite.allBodies(world)){if(b.isStatic||b===t)continue;const d=Vector.sub(b.position,t.position),dist=Vector.magnitude(d);if(dist<300){const k=(1-dist/300)*22/Math.max(1,Math.sqrt(b.mass/2));Body.setVelocity(b,Vector.add(b.velocity,Vector.mult(Vector.normalise(d),k)))}
+    if(b.kind==='tnt'&&dist<220&&!b.dead)setTimeout(()=>explode(b),120)}}
+function breakB(b){if(b.dead)return;b.dead=1;Composite.remove(world,b);S.fx.push({x:b.position.x,y:b.position.y,t:0,shard:b.kind})}
+function onHit(a,b,p){
+  for(const [x,y] of [[a,b],[b,a]]){
+    if(x.kind==='hook'&&(y.kind==='clem'||y.kind==='boulder')&&S.hold){Composite.remove(world,S.hold);S.hold=null;say('Le crochet lâche !')}
+    if(x.kind==='tnt'&&!x.dead&&relSpeed(x,y)>3.2)explode(x);
+    if((x.kind==='ice'||x.kind==='wood')&&!x.dead&&relSpeed(x,y)>x.brk&&y.mass>2)breakB(x);
+    if(x.kind==='friend'&&!S.out.has(x.fi)&&(y.kind==='ground'||relSpeed(x,y)>11))knock(x);
+  }}
+function knock(f){if(S.out.has(f.fi))return;S.out.add(f.fi);say(FR[f.fi].n+' est tombé'+(['f1','f2','f3'].includes(FR[f.fi].k)?'e':'')+' !');hud();
+  if(S.out.size===5){setTimeout(()=>{if(run){run=false;win(`Les 5 sont tombés en ${3-S.shots} boulet${3-S.shots>1?'s':''} Clem ! Le château du 15e est à toi !`)}},900)}}
+function say(m){S.msg=m;S.msgT=1.6}
+function hud(){document.getElementById('balls').innerHTML=[0,1,2].map(i=>`<img src="${H.clem}" alt="" class="${i<3-S.shots?'used':''}">`).join('');
+  document.getElementById('who').innerHTML=FR.map((f,i)=>`<img src="${H[f.k]}" alt="${f.n}" class="${S.out.has(i)?'out':''}">`).join('')}
+function launch(dx,dy){const b=S.ball;if(!b)return;Body.setPosition(b,{x:SLING.x+dx,y:SLING.y+dy});
+  const k=VMAX/MAXP;Body.setVelocity(b,{x:-dx*k,y:-dy*k});S.shots--;S.state='fly';S.settle=0;S.flyT=0;hud()}
+function stepGame(dt){
+  if(S.state==='aim'&&S.ball){const d=S.drag||{x:0,y:0};Body.setPosition(S.ball,{x:SLING.x+d.x,y:SLING.y+d.y});Body.setVelocity(S.ball,{x:0,y:0});Body.setAngularVelocity(S.ball,0)}
+  Engine.update(E,1000/60);S.t+=dt;
+  for(const f of S.friends){if(!S.out.has(f.fi)&&(f.position.y>f.y0+70||f.position.x>W+80||f.position.x<700))knock(f)}
+  if(S.state==='fly'){S.flyT+=dt;if(S.ball)S.trail.push({x:S.ball.position.x,y:S.ball.position.y});if(S.trail.length>60)S.trail.shift();
+    const moving=Composite.allBodies(world).some(b=>!b.isStatic&&b.speed>.25&&b.position.y<GY+200&&b.position.x<W+200&&b.position.x>-200);
+    S.settle=moving?0:S.settle+dt;
+    if((S.settle>.8&&S.flyT>1.5)||S.flyT>9){if(S.out.size===5)return;
+      if(S.ball){Composite.remove(world,S.ball);S.ball=null}
+      if(S.shots>0)newBall();else{S.state='done';if(run){run=false;const left=5-S.out.size;setTimeout(()=>lose('Le château tient bon…',`Il en reste ${left} debout. Change d'angle et vise la TNT ou le crochet !`),400)}}}}
+  if(S.msgT>0)S.msgT-=dt;
 }
-function toastUno(n){setLog(n+' : « UNO ! »')}
-function cutWindow(){ // renvoie le joueur qui coupe, ou null
-  const id=gameId;G.phase='cut';G.cutFrom=G.last;render();
-  return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(tm);timers.forEach(clearTimeout);cutResolve=null;document.querySelector('#cutbar i').style.transition='none';document.querySelector('#cutbar i').style.width='0';res(id===gameId?v:'stop')};
-    const bar=document.querySelector('#cutbar i');bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition='width 1.6s linear';bar.style.width='0';
-    cutResolve=fin;const tm=setTimeout(()=>fin(null),1600);const timers=[];
-    for(let p=1;p<6;p++){if(p===G.last)continue;const i=G.hands[p].findIndex(c=>same(c,G.top));if(i>=0&&Math.random()<.7)timers.push(setTimeout(()=>fin(p),450+Math.random()*900))}})}
-async function resolveAfterPlay(){
-  const id=gameId;
-  while(true){const c=await cutWindow();if(c==='stop'||id!==gameId)return;if(c==null)break;
-    const i=G.hands[c].findIndex(x=>same(x,G.top));setLog((c===0?'Tu COUPES':PL[c].n+' COUPE')+' avec '+(LBL[G.top.v]||G.top.v)+(G.top.c!=='w'?' '+COL[G.top.c]:'')+' !');
-    await put(c,[i]);if(!run||id!==gameId)return;await sleep(250)}
-  G.phase='wait';
-  let p=G.last;
-  if(G.pend){const v=nxt(p);draw(v,G.pend);setLog(PL[v].n+' pioche '+G.pend+' cartes et passe son tour.');G.pend=0;G.skip=0;G.turn=nxt(v)}
-  else if(G.skip){const s=G.skip;G.skip=0;setLog((s>1?s+' joueurs passent':PL[nxt(p)].n+' passe son tour')+' !');G.turn=nxt(p,1+s)}
-  else G.turn=nxt(p);
-  // contre-UNO pour Clem
-  if(G.hands[0].length===1&&!G.unoCalled&&G.last===0){await sleep(900);if(id!==gameId)return;if(!G.unoCalled){draw(0,2);setLog('Contre-UNO ! Tu as oublié de dire UNO : +2.')}}
-  render();
+// ---------- rendu ----------
+function bodyPath(b){ctx.beginPath();const v=b.vertices;ctx.moveTo(v[0].x,v[0].y);for(let i=1;i<v.length;i++)ctx.lineTo(v[i].x,v[i].y);ctx.closePath()}
+function draw(){
+  const g=ctx.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#8fcbee');g.addColorStop(1,'#d8eef7');ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
+  ctx.fillStyle='#fff';for(const [x,y,r] of [[200,120,40],[520,90,50],[1450,140,45]]){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.arc(x+r,y-r*.4,r*1.1,0,7);ctx.arc(x+r*2,y,r*.9,0,7);ctx.fill()}
+  ctx.fillStyle='#c7cdd6';for(let i=0;i<16;i++){const x=i*110,h=120+(i*53)%110;ctx.fillRect(x,GY-h,96,h);ctx.beginPath();ctx.moveTo(x-6,GY-h);ctx.lineTo(x+48,GY-h-34);ctx.lineTo(x+102,GY-h);ctx.fill()}
+  // tour Eiffel lointaine
+  ctx.fillStyle='#a9b3c0';ctx.beginPath();ctx.moveTo(560,GY);ctx.lineTo(620,GY-420);ctx.lineTo(632,GY-420);ctx.lineTo(692,GY);ctx.fill();
+  ctx.fillStyle='#7cba6a';ctx.fillRect(0,GY,W,Hh-GY);ctx.fillStyle='#6aa85a';ctx.fillRect(0,GY,W,10);
+  // drapeau du château
+  ctx.fillStyle='#555';ctx.fillRect(1576,GY-700,6,90);ctx.fillStyle='#1f4a9c';ctx.beginPath();ctx.moveTo(1582,GY-700);ctx.lineTo(1582,GY-660);ctx.lineTo(1530,GY-680);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 16px Poppins,sans-serif';ctx.textAlign='center';ctx.fillText('15e',1560,GY-675);
+  // corde du boulet de démolition
+  ctx.strokeStyle='#6b4a32';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(S.piv.x,S.piv.y);ctx.lineTo(S.wb.position.x,S.wb.position.y);ctx.stroke();
+  ctx.fillStyle='#555';ctx.fillRect(S.piv.x-60,S.piv.y-14,120,14);
+  if(S.hold){ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(S.hook.position.x,S.hook.position.y);ctx.lineTo(S.wb.position.x,S.wb.position.y);ctx.stroke();ctx.setLineDash([])}
+  // crochet
+  ctx.save();ctx.translate(S.hook.position.x,S.hook.position.y);ctx.strokeStyle='#ffd640';ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,6,14,0,Math.PI*1.3);ctx.stroke();ctx.fillStyle='#555';ctx.fillRect(-4,-40,8,34);ctx.restore();
+  if(S.hold){ctx.fillStyle='#2b211a';ctx.font='800 15px Poppins,sans-serif';ctx.fillText('crochet',S.hook.position.x,S.hook.position.y+44)}
+  for(const b of Composite.allBodies(world)){
+    if(b.kind==='ground'||b.kind==='hook')continue;
+    ctx.save();ctx.shadowColor='rgba(40,25,10,.3)';ctx.shadowOffsetX=4;ctx.shadowOffsetY=5;ctx.shadowBlur=2;
+    if(b.kind==='friend'||b.kind==='clem'){const im=IM[b.kind==='clem'?'clem':FR[b.fi].k];ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);
+      if(im.complete){const h=78,w=im.width*h/im.height;ctx.drawImage(im,-w/2,-h/2,w,h)}ctx.restore();
+      if(b.kind==='friend'&&S.out.has(b.fi)){ctx.fillStyle='#e2523a';ctx.font='800 18px Poppins,sans-serif';ctx.textAlign='center';ctx.fillText('K.O.',b.position.x,b.position.y-48)}
+      continue}
+    if(b.kind==='boulder'||b.kind==='wball'){ctx.fillStyle=b.kind==='wball'?'#3a3d44':'#8a8f9a';ctx.beginPath();ctx.arc(b.position.x,b.position.y,b.circleRadius,0,7);ctx.fill();ctx.restore();
+      ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(b.position.x-b.circleRadius*.35,b.position.y-b.circleRadius*.35,b.circleRadius*.3,0,7);ctx.fill();continue}
+    const col=b.kind==='steel'?'#6b5a48':mat(b.kind).c;ctx.fillStyle=col;if(b.kind==='ice')ctx.globalAlpha=.85;bodyPath(b);ctx.fill();ctx.restore();
+    if(b.kind==='tnt'){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.fillStyle='#fff';ctx.font='800 18px Poppins,sans-serif';ctx.textAlign='center';ctx.fillText('TNT',0,7);ctx.restore()}
+    if(b.kind==='wood'){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.strokeStyle='rgba(110,70,30,.45)';ctx.lineWidth=2;const long=b.w>b.h;
+      for(let k=-1;k<=1;k++){ctx.beginPath();if(long){ctx.moveTo(-b.w/2+6,k*b.h/4);ctx.lineTo(b.w/2-6,k*b.h/4)}else{ctx.moveTo(k*b.w/4,-b.h/2+6);ctx.lineTo(k*b.w/4,b.h/2-6)}ctx.stroke()}ctx.restore()}
+    if(b.kind==='stone'){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.strokeStyle='rgba(60,60,70,.35)';ctx.lineWidth=2;ctx.strokeRect(-b.w/2+5,-b.h/2+5,b.w-10,b.h-10);ctx.restore()}
+  }
+  // catapulte (lance-pierre en bois)
+  ctx.fillStyle='#8a5a3c';ctx.fillRect(SLING.x-12,SLING.y+10,24,GY-SLING.y-10);
+  ctx.save();ctx.translate(SLING.x,SLING.y+20);ctx.rotate(-.35);ctx.fillRect(-10,-70,20,80);ctx.restore();ctx.save();ctx.translate(SLING.x,SLING.y+20);ctx.rotate(.35);ctx.fillRect(-10,-70,20,80);ctx.restore();
+  const bp=S.ball&&S.state==='aim'?S.ball.position:null;
+  ctx.strokeStyle='#5a2d1a';ctx.lineWidth=8;
+  if(bp){ctx.beginPath();ctx.moveTo(SLING.x-26,SLING.y-40);ctx.lineTo(bp.x,bp.y);ctx.lineTo(SLING.x+26,SLING.y-40);ctx.stroke()}
+  else{ctx.beginPath();ctx.moveTo(SLING.x-26,SLING.y-40);ctx.lineTo(SLING.x+26,SLING.y-40);ctx.stroke()}
+  // trajectoire prévue
+  if(S.drag){const k=VMAX/MAXP;let x=SLING.x+S.drag.x,y=SLING.y+S.drag.y,vx=-S.drag.x*k,vy=-S.drag.y*k;ctx.fillStyle='rgba(255,255,255,.85)';
+    for(let i=0;i<46;i++){for(let j=0;j<2;j++){vy+=.278;x+=vx;y+=vy}if(i%2===0&&i<36){ctx.beginPath();ctx.arc(x,y,5-i*.1,0,7);ctx.fill()}}}
+  ctx.fillStyle='rgba(255,255,255,.5)';for(const p of S.trail.filter((_,i)=>i%3===0)){ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill()}
+  for(const f of S.fx){f.t+=1/60;if(f.shard){ctx.fillStyle=f.shard==='ice'?'#bfe6f5':'#c98a4a';for(let i=0;i<6;i++){const a=i*1.05;ctx.fillRect(f.x+Math.cos(a)*f.t*160,f.y+Math.sin(a)*f.t*160+f.t*f.t*300,10,6)}}
+    else{ctx.globalAlpha=Math.max(0,1-f.t*1.5);ctx.fillStyle='#ffd640';ctx.beginPath();ctx.arc(f.x,f.y,40+f.t*320,0,7);ctx.fill();ctx.fillStyle='#e2523a';ctx.beginPath();ctx.arc(f.x,f.y,20+f.t*200,0,7);ctx.fill();ctx.globalAlpha=1}}
+  S.fx=S.fx.filter(f=>f.t<1);
+  if(S.msg&&S.msgT>0){ctx.font='800 40px Poppins,sans-serif';const w=ctx.measureText(S.msg).width+50;ctx.fillStyle='rgba(43,33,26,.86)';ctx.beginPath();ctx.roundRect(W/2-w/2,40,w,66,20);ctx.fill();ctx.fillStyle='#ffd640';ctx.textAlign='center';ctx.fillText(S.msg,W/2,87)}
+  if(S.state==='aim'&&!S.drag&&run){ctx.fillStyle='#2b211a';ctx.font='800 26px Poppins,sans-serif';ctx.textAlign='center';ctx.fillText('Tire Clem vers l\'arrière, puis relâche !',SLING.x+180,SLING.y+160)}
 }
-async function humanTurn(){const id=gameId;G.phase='turn';G.drawn=null;render();
-  const bar=document.getElementById('timer');bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition='width 10s linear';bar.style.width='0';
-  const act=await new Promise(res=>{humanResolve=res;timerT=setTimeout(()=>res({t:'timeout'}),10000)});
-  clearTimeout(timerT);humanResolve=null;bar.style.transition='none';bar.style.width='0';if(id!==gameId)return;
-  if(act.t==='timeout'){if(G.drawn==null){draw(0,1);setLog('Trop lent ! Tu pioches.')}else setLog('Tu gardes la carte.');G.turn=nxt(0);G.phase='wait';render();return}
-  if(act.t==='draw'){draw(0,1);const c=G.hands[0][G.hands[0].length-1];
-    if(canPlay(c)){G.drawn=G.hands[0].length-1;setLog('Tu as pioché une carte jouable : pose-la ou garde-la.');render();return humanTurn2()}
-    setLog('Tu pioches… et tu passes.');G.turn=nxt(0);G.phase='wait';render();return}
-  if(act.t==='play'){G.phase='wait';await put(0,act.idx);if(!run)return;await resolveAfterPlay()}}
-async function humanTurn2(){const id=gameId;G.phase='turn';render();
-  const act=await new Promise(res=>{humanResolve=res;timerT=setTimeout(()=>res({t:'timeout'}),8000)});clearTimeout(timerT);humanResolve=null;if(id!==gameId)return;
-  if(act.t==='play'){G.drawn=null;G.phase='wait';await put(0,act.idx);if(!run)return;await resolveAfterPlay()}
-  else{G.drawn=null;setLog('Tu gardes la carte.');G.turn=nxt(0);G.phase='wait';render()}}
-async function aiTurn(p){const id=gameId;G.phase='ai';render();await sleep(650+Math.random()*450);if(id!==gameId)return;
-  const h=G.hands[p];let opts=h.map((c,i)=>i).filter(i=>canPlay(h[i]));
-  if(!opts.length){draw(p,1);const i=h.length-1;if(canPlay(h[i])){setLog(PL[p].n+' pioche et pose.');await sleep(400);await put(p,[i]);if(!run||id!==gameId)return;return resolveAfterPlay()}
-    setLog(PL[p].n+' pioche.');G.turn=nxt(p);render();return}
-  const nextN=G.hands[nxt(p)].length,score=i=>{const c=h[i];let s=0;if(c.c==='w')s-=6;if(['skip','+2','rev'].includes(c.v))s+=nextN<=3?8:1;if(c.v==='+4')s+=nextN<=2?9:-3;if(c.c===G.color)s+=2;return s+Math.random()};
-  opts.sort((a,b)=>score(b)-score(a));const i=opts[0];const dup=h.findIndex((d,j)=>j!==i&&same(d,h[i]));
-  const idx=dup>=0&&Math.random()<.8?[i,dup]:[i];
-  setLog(PL[p].n+' joue '+(idx.length>1?'deux ':'')+(LBL[h[i].v]||h[i].v)+(h[i].c!=='w'?' '+COL[h[i].c]:'')+'.');
-  await put(p,idx);if(!run||id!==gameId)return;await resolveAfterPlay()}
-async function loop(){const id=gameId;while(run&&id===gameId){if(G.turn===0)await humanTurn();else await aiTurn(G.turn);await sleep(120)}}
-function finish(p){run=false;gameId++;clearTimeout(timerT);
-  if(p===0)setTimeout(()=>win('Clem a gagné la partie ! Un max de Uno avec Clem dans l\'15 !'),400);
-  else setTimeout(()=>lose(PL[p].n+' gagne la partie…',`Il te restait ${G.hands[0].length} carte${G.hands[0].length>1?'s':''}. Revanche ?`),400)}
-function start(){gameId++;const deck=newDeck();G={deck,hands:[[],[],[],[],[],[]],disc:[],dir:1,turn:0,pend:0,skip:0,last:0,phase:'wait',unoCalled:false,drawn:null};
-  for(let k=0;k<7;k++)for(let p=0;p<6;p++)G.hands[p].push(G.deck.pop());
-  let c;do{c=G.deck.pop();if(!/^[0-9]$/.test(c.v)){G.deck.unshift(c);c=null}}while(!c);G.disc=[c];G.top=c;G.color=c.c;
-  show(null);run=true;setLog('À toi de commencer !');render();loop()}
-document.getElementById('hand').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b||!G)return;const i=+b.dataset.i,c=G.hands[0][i];
-  if(G.phase==='cut'&&G.cutFrom!==0&&same(c,G.top)&&cutResolve){cutResolve(0);return}
-  if(G.phase!=='turn'||G.turn!==0||!humanResolve)return;
-  if(G.drawn!=null){if(i===G.drawn)humanResolve({t:'play',idx:[i]});return}
-  if(!canPlay(c)){setLog('Cette carte ne passe pas !');return}
-  let idx=[i];if(e.target.dataset.two){const j=G.hands[0].findIndex((d,k)=>k!==i&&same(d,c));if(j>=0)idx=[i,j]}
-  humanResolve({t:'play',idx})});
-document.getElementById('pile').addEventListener('click',()=>{if(humanResolve&&G.drawn==null)humanResolve({t:'draw'})});
-document.getElementById('pass').addEventListener('click',()=>{if(humanResolve)humanResolve({t:'keep'})});
-document.getElementById('uno').addEventListener('click',()=>{if(!G)return;G.unoCalled=true;setLog('Clem : « UNO ! »')});
-['go','retry','again'].forEach(id=>document.getElementById(id).addEventListener('click',start));
-show('start');window.__G=()=>G;
+let last;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(run||S.state==='fly')stepGame(1/60);else if(S.state==='aim'&&S.ball){Body.setPosition(S.ball,SLING)}draw();raf=requestAnimationFrame(loop)}
+function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*Hh/r.height}}
+cv.addEventListener('pointerdown',e=>{if(!run||S.state!=='aim'||!S.ball)return;const p=toWorld(e);if(Math.hypot(p.x-SLING.x,p.y-SLING.y)<170){S.drag={x:0,y:0};cv.setPointerCapture(e.pointerId);e.preventDefault()}});
+cv.addEventListener('pointermove',e=>{if(!S.drag)return;const p=toWorld(e);let dx=p.x-SLING.x,dy=p.y-SLING.y;const d=Math.hypot(dx,dy);if(d>MAXP){dx*=MAXP/d;dy*=MAXP/d}S.drag={x:dx,y:dy};Body.setPosition(S.ball,{x:SLING.x+dx,y:SLING.y+dy})});
+cv.addEventListener('pointerup',()=>{if(!S.drag)return;const d=S.drag;S.drag=null;if(Math.hypot(d.x,d.y)<25){Body.setPosition(S.ball,SLING);return}launch(d.x,d.y)});
+function start(){cancelAnimationFrame(raf);build();show(null);run=true;last=performance.now();raf=requestAnimationFrame(loop)}
+['go','retry','again','restart'].forEach(id=>document.getElementById(id).addEventListener('click',start));
+build();last=performance.now();raf=requestAnimationFrame(loop);show('start');
+// outils de test
+window.__shoot=(ang,pow)=>{const d=MAXP*pow;launch(-Math.cos(ang)*d,Math.sin(ang)*d)};
+window.__release=()=>{if(S.hold){Composite.remove(world,S.hold);S.hold=null}};window.__fast=n=>{for(let i=0;i<n;i++)stepGame(1/60)};window.__S=()=>S;
 
 }
 </script>
