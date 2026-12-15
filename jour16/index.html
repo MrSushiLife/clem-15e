@@ -80,8 +80,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div class="wrap">
   <a class="back" href="../">← Le calendrier</a>
   <header><span class="day">16 déc.</span><h1>Le grand puzzle</h1></header>
-  <p class="lead">200 pièces, une seule image. Choisis une pièce dans le bac, puis trouve sa place sur le plateau.</p>
-  <div class="hud"><span><b>Pièces posées</b><span id="cnt">0 / 200</span><div class="bar"><i id="bar"></i></div></span><span><b>Temps</b><span id="time">0:00</span></span><span class="tools"><button id="ghost" type="button" aria-pressed="false">Modèle en fond</button><button id="peek" type="button">Voir l'image</button></span></div>
+  <p class="lead">120 pièces, une seule image. Choisis une pièce dans le bac, puis trouve sa place sur le plateau.</p>
+  <div class="hud"><span><b>Pièces posées</b><span id="cnt">0 / 120</span><div class="bar"><i id="bar"></i></div></span><span><b>Temps</b><span id="time">0:00</span></span></div>
   <div class="zone">
     <div class="panel"><h2>Le plateau <span class="tools"><button id="zout" type="button" aria-label="Dézoomer">−</button><button id="zin" type="button" aria-label="Zoomer">+</button></span></h2>
       <div class="boardwrap" id="bw"><canvas id="board" aria-label="Plateau du puzzle"></canvas></div></div>
@@ -91,10 +91,10 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
   </div>
   <p class="help">Ta progression est gardée sur cet appareil : tu peux fermer et revenir plus tard.</p>
   <div class="toast" id="toast"></div>
-  <div class="prev" id="prev"><img src="puzzle.jpg" alt="L'image complète du puzzle"></div>
+
 </div>
 
-<div class="over" id="start"><div><h2>Le grand puzzle</h2><p>200 pièces à remettre en place. Choisis une pièce dans le bac, puis pose-la au bon endroit sur le plateau. Commence par les bords… et bon courage !</p><button id="go" type="button">Ouvrir la boîte</button></div></div>
+<div class="over" id="start"><div><h2>Le grand puzzle</h2><p>120 pièces à remettre en place. Choisis une pièce dans le bac, puis pose-la au bon endroit sur le plateau. Pas de modèle, pas de quadrillage : à toi de deviner l'image. Commence par les bords… et bon courage !</p><button id="go" type="button">Ouvrir la boîte</button></div></div>
 <div class="over" id="lose"><div>
   <div class="cry"><img class="cryHead" alt="Clem qui pleure"><i></i><i></i><i></i><i></i></div>
   <h2 id="loseTitle">Raté…</h2>
@@ -128,7 +128,7 @@ let best=0;function loadBest(key){try{best=+localStorage.getItem(key)||0}catch(e
 function saveBest(key,v){if(v>best){best=v;try{localStorage.setItem(key,v)}catch(e){}return true}return false}
 
 
-const COLS=10,ROWS=20,N=COLS*ROWS,KEY='clem16-puzzle-200';
+const COLS=8,ROWS=15,N=COLS*ROWS,KEY='clem16-puzzle-120';
 const img=new Image();img.src='puzzle.jpg';
 const board=document.getElementById('board'),bctx=board.getContext('2d'),tray=document.getElementById('tray'),toast=document.getElementById('toast');
 let PW,PH,T,pieces=[],placed=new Set(),sel=null,ghost=false,zoom=1,filter='all',t0=0,elapsed=0,timer;
@@ -150,7 +150,6 @@ function makePieces(){PW=img.width/COLS;PH=img.height/ROWS;T=Math.ceil(Math.max(
     const id=r*COLS+c,edgeN=(r===0)+(r===ROWS-1)+(c===0)+(c===COLS-1);cv.dataset.id=id;cv.setAttribute('aria-label','Pièce');pieces.push({id,c,r,cv,edge:edgeN>0,corner:edgeN>=2})}}
 function drawBoard(){bctx.fillStyle='#2f6b47';bctx.fillRect(0,0,board.width,board.height);
   if(ghost){bctx.globalAlpha=.22;bctx.drawImage(img,0,0);bctx.globalAlpha=1}
-  bctx.strokeStyle='rgba(255,255,255,.12)';bctx.lineWidth=1;for(let c=1;c<COLS;c++){bctx.beginPath();bctx.moveTo(c*PW,0);bctx.lineTo(c*PW,board.height);bctx.stroke()}for(let r=1;r<ROWS;r++){bctx.beginPath();bctx.moveTo(0,r*PH);bctx.lineTo(board.width,r*PH);bctx.stroke()}
   for(const p of pieces)if(placed.has(p.id))bctx.drawImage(p.cv,p.c*PW-T,p.r*PH-T)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let order=[];
@@ -163,7 +162,7 @@ let tt;function say(s){toast.textContent=s;toast.classList.add('on');clearTimeou
 function select(id){sel=sel===id?null:id;for(const p of pieces)p.cv.classList.toggle('sel',p.id===sel);document.getElementById('selinfo').textContent=sel==null?'Touche une pièce, puis touche sa place sur le plateau (ou fais-la glisser).':'Pièce choisie : touche sa place sur le plateau.'}
 function tryPlace(id,bx,by){const c=Math.floor(bx/PW),r=Math.floor(by/PH);if(c<0||r<0||c>=COLS||r>=ROWS)return false;
   const p=pieces[id];if(p.c===c&&p.r===r){placed.add(id);sel=null;drawBoard();renderTray();hud();save();select(null);
-    if(placed.size===N){clearInterval(timer);const s=elapsedNow();setTimeout(()=>win(`Les 200 pièces sont en place, en ${fmt(s)} ! Chapeau.`),500)}else say(['Bien vu !','Ça s\'emboîte !','Parfait !','Encore une !'][placed.size%4]);return true}
+    if(placed.size===N){clearInterval(timer);const s=elapsedNow();setTimeout(()=>win(`Les 120 pièces sont en place, en ${fmt(s)} ! Chapeau.`),500)}else say(['Bien vu !','Ça s\'emboîte !','Parfait !','Encore une !'][placed.size%4]);return true}
   say('Pas ici…');return false}
 function boardXY(e){const r=board.getBoundingClientRect();return[(e.clientX-r.left)*board.width/r.width,(e.clientY-r.top)*board.height/r.height]}
 board.addEventListener('click',e=>{if(sel==null){say('Choisis d\'abord une pièce dans le bac.');return}const [x,y]=boardXY(e);tryPlace(sel,x,y)});
@@ -177,9 +176,6 @@ tray.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(
   else select(d.id)});
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shuf'){shuffle(order);renderTray();return}
   filter=b.dataset.f;document.querySelectorAll('#filters [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTray()});
-document.getElementById('ghost').addEventListener('click',e=>{ghost=!ghost;e.currentTarget.setAttribute('aria-pressed',ghost);drawBoard()});
-document.getElementById('peek').addEventListener('click',()=>document.getElementById('prev').classList.add('on'));
-document.getElementById('prev').addEventListener('click',e=>e.currentTarget.classList.remove('on'));
 function setZoom(z){zoom=Math.max(1,Math.min(3,z));board.style.width=(zoom*100)+'%'}
 document.getElementById('zin').addEventListener('click',()=>setZoom(zoom*1.4));document.getElementById('zout').addEventListener('click',()=>setZoom(zoom/1.4));
 function startTimer(){t0=Date.now();clearInterval(timer);timer=setInterval(()=>{document.getElementById('time').textContent=fmt(elapsedNow());if(Math.random()<.1)save()},1000)}
@@ -191,7 +187,7 @@ addEventListener('pagehide',save);
 img.onload=()=>{makePieces();order=shuffle(pieces.map(p=>p.id));
   try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){placed=new Set(s.placed);elapsed=s.elapsed||0}}catch(e){}
   drawBoard();renderTray();hud();document.getElementById('time').textContent=fmt(elapsed);
-  if(placed.size){document.querySelector('#start p').textContent=`Tu en es à ${placed.size} pièces sur 200. On continue ?`;document.getElementById('go').textContent='Reprendre le puzzle'}
+  if(placed.size){document.querySelector('#start p').textContent=`Tu en es à ${placed.size} pièces sur 120. On continue ?`;document.getElementById('go').textContent='Reprendre le puzzle'}
   show('start')};
 window.__P=()=>({pieces,placed,tryPlace,PW,PH});
 
