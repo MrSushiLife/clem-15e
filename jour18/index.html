@@ -111,7 +111,7 @@ const BK='clem18-best2';loadBest(BK);document.getElementById('best').textContent
 let S,run=false,raf,last,acc=0;
 const SPAWN=88;
 function P(x,y,z){const k=F/(z-CZ);return [W/2+(x-S.cx)*k,HY+(S.cyv-y)*k,k]}
-function reset(){S={dist:0,speed:14,lane:0,lx:0,cx:0,cyv:CY,y:0,vy:0,slide:0,lives:3,inv:0,tix:0,obs:[],coins:[],next:26,t:0,msg:null,msgT:0,shake:0,n:0,st:-1,warn:null,first:true};hud()}
+function reset(){S={dist:0,speed:16,lane:0,lx:0,cx:0,cyv:CY,y:0,vy:0,slide:0,lives:3,inv:0,tix:0,obs:[],coins:[],next:26,t:0,msg:null,msgT:0,shake:0,n:0,st:-1,warn:null,first:true};hud()}
 function hud(){document.getElementById('dist').textContent=Math.floor(S.dist)+' m';document.getElementById('tix').textContent=S.tix;document.getElementById('lives').textContent='❤'.repeat(S.lives)+'♡'.repeat(Math.max(0,3-S.lives))}
 function say(m){S.msg=m;S.msgT=1.3}
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -120,7 +120,7 @@ function coinLine(l,z,n,h,sp=1.7){for(let j=0;j<n;j++)S.coins.push({lane:l,z:z+j
 function spawn(){
   const d=S.dist,z=SPAWN,[a,b,c]=perm();let L=10;
   const pool=['trains','barriers'];
-  if(d>120)pool.push('ramp');if(d>250)pool.push('lowrow','mix');if(d>500)pool.push('slalom');if(d>800)pool.push('oncoming');if(d>1500)pool.push('ramp','mix','slalom','oncoming');
+  if(d>120)pool.push('ramp');if(d>250)pool.push('lowrow','mix');if(d>500)pool.push('slalom');if(d>300)pool.push('hop','oncoming');if(d>700)pool.push('hop','oncoming','convoy');if(d>1500)pool.push('ramp','mix','slalom','oncoming','hop','hop','convoy');
   let k=pool[Math.floor(Math.random()*pool.length)];
   if(S.n<2)k=S.n===0?'barriers':'trains';
   S.n++;
@@ -131,6 +131,14 @@ function spawn(){
     const kk=Math.random()<.5?'low':'high';S.obs.push({k:kk,lane:b,z:z+rl,len:kk==='low'?.7:.5,h:kk==='low'?.85:2.05});L=rl+tl+3}
   else if(k==='mix'){S.obs.push({k:'train',lane:a,z,len:rnd(8,12),h:3,v:0});S.obs.push({k:'low',lane:b,z:z+2,len:.7,h:.85});S.obs.push({k:'high',lane:c,z:z+2,len:.5,h:2.05});L=14}
   else if(k==='slalom'){let l=a;for(let i=0;i<3;i++){S.obs.push({k:'train',lane:l,z:z+i*22,len:rnd(6,8),h:3,v:0});coinLine(l===a?b:a,z+i*22,5,1.0);l=Math.random()<.5?(l===0?1:0):(l===0?-1:0)}L=3*22+4}
+  else if(k==='hop'){const rl=8,t1=rnd(12,16),gap=rnd(4,6),t2=rnd(12,16);
+    S.obs.push({k:'ramp',lane:a,z,len:rl,h:3});S.obs.push({k:'train',lane:a,z:z+rl,len:t1,h:3,v:0});S.obs.push({k:'train',lane:a,z:z+rl+t1+gap,len:t2,h:3,v:0});
+    coinLine(a,z+rl+1,Math.floor(t1/1.7)-1,4.1);coinLine(a,z+rl+t1+gap+1,Math.floor(t2/1.7)-1,4.1);
+    S.coins.push({lane:a,z:z+rl+t1+gap/2-.8,h:5.0},{lane:a,z:z+rl+t1+gap/2+.8,h:5.0});
+    if(Math.random()<.7){S.obs.push({k:'train',lane:b,z:z+rl+3,len:rnd(10,14),h:3,v:0});}
+    L=rl+t1+gap+t2+4}
+  else if(k==='convoy'){const len=rnd(10,14);S.obs.push({k:'train',lane:a,z:z+10,len,h:3,v:9});S.obs.push({k:'train',lane:b,z:z+14,len,h:3,v:9});coinLine(c,z+10,6,1.0);
+    if(Math.random()<.5){S.obs.push({k:'ramp',lane:c,z:z+10,len:8,h:3});}L=40}
   else if(k==='oncoming'){S.obs.push({k:'train',lane:a,z:z+30,len:11,h:3,v:15,onc:1});if(Math.random()<.6)S.obs.push({k:'train',lane:b,z:z+34,len:11,h:3,v:15,onc:1});coinLine(c,z+30,6,1.0);L=55}
   S.next=L+Math.max(12,S.speed*.9)+rnd(0,6)}
 function move(d){if(!run)return;S.lane=Math.max(-1,Math.min(1,S.lane+d))}
@@ -140,11 +148,11 @@ function groundAt(x){let g=0;for(const o of S.obs){if(o.k!=='train'&&o.k!=='ramp
   const h=o.k==='train'?o.h:o.h*(0-o.z)/o.len;if(h>g)g=h}return g}
 function crash(msg){(window.__log=window.__log||[]).push([Math.floor(S.dist),msg,S.lane,S.y.toFixed(2),S.obs.filter(o=>o.z<30&&o.z>-3).map(o=>o.k+o.lane+'@'+o.z.toFixed(1)).join(' ')]);S.lives--;S.inv=1.6;S.shake=.35;say(msg);hud();
   if(S.lives<=0){end(false);return true}return false}
-function step(dt){S.t+=dt;S.speed=Math.min(33,14+S.dist/190);const dz=S.speed*dt;S.dist+=dz;
+function step(dt){S.t+=dt;S.speed=Math.min(38,16+S.dist/140);const dz=S.speed*dt;S.dist+=dz;
   S.lx+=(S.lane-S.lx)*Math.min(1,dt*13);S.cyv+=(CY+S.y*.75-S.cyv)*Math.min(1,dt*6);S.cx=S.lx*LW*.55;const x=S.lx*LW;
   const g=groundAt(x);
   if(S.grounded&&g<S.y-.02)S.grounded=false;
-  if(!S.grounded){S.vy-=32*dt;S.y+=S.vy*dt;if(S.y<=g&&S.vy<=0){S.y=g;S.vy=0;S.grounded=true}}
+  if(!S.grounded){S.vy-=32*dt;S.y+=S.vy*dt;if((S.y<=g||(g-S.y<.7&&g>1&&S.vy<=0&&S.y>g-.7))&&S.vy<=0){S.y=g;S.vy=0;S.grounded=true}}
   else S.y=g;
   if(S.y<g-.0001&&!S.grounded){}
   if(S.slide>0)S.slide-=dt;if(S.inv>0)S.inv-=dt;if(S.msgT>0)S.msgT-=dt;if(S.shake>0)S.shake-=dt;
@@ -154,10 +162,10 @@ function step(dt){S.t+=dt;S.speed=Math.min(33,14+S.dist/190);const dz=S.speed*dt
   S.warn=null;let wt=9;
   for(const o of S.obs){if(o.k==='ramp')continue;if(Math.abs(x-o.lane*LW)>.82)continue;
     const ahead=o.z>0.4&&o.z<S.speed*1.8;
-    if(ahead&&o.z<wt&&(o.k!=='train'||S.y<o.h-.35)){wt=o.z;S.warn=o.k==='train'?'◀ ▶ ESQUIVE !':o.k==='low'?'▲ SAUTE !':'▼ GLISSE !'}
+    if(ahead&&o.z<wt&&(o.k!=='train'||S.y<o.h-.7)){wt=o.z;S.warn=o.k==='train'?'◀ ▶ ESQUIVE !':o.k==='low'?'▲ SAUTE !':'▼ GLISSE !'}
     if(o.z>.5||o.z+o.len<-.5)continue;
     let hit=false;
-    if(o.k==='train')hit=S.y<o.h-.35;
+    if(o.k==='train')hit=S.y<o.h-.7;
     else if(o.k==='low')hit=S.y<.7&&!o.hit;
     else if(o.k==='high')hit=!o.hit&&(S.slide<=0||S.y>.3);
     if(hit&&S.inv<=0){o.hit=true;
