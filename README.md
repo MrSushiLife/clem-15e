@@ -20,5 +20,6 @@ Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 1
 - Case 16 : Le grand puzzle (120 pièces, sans modèle)
 - Case 17 : Clem le gourmand (Snake aux chocolats)
 - Case 18 : Métro Surfers (course sur les voies de la ligne 12)
+- Case 19 : vidéo, le match de foot (bleu contre rouge), le métro 12 et l'apéro
 
 #Clem&Lisa15e
