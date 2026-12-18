@@ -22,5 +22,6 @@ Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 1
 - Case 18 : Métro Surfers (course sur les voies de la ligne 12)
 - Case 19 : vidéo, le match de foot (bleu contre rouge), le métro 12 et l'apéro
 - Case 20 : Ninja du 15e (Fruit Ninja avec les têtes des copains, sauf Clem)
+- Case 21 : Le pont de verre (dalles qui se brisent, retenir le chemin)
 
 #Clem&Lisa15e
