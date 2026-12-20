@@ -61,13 +61,13 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div class="wrap">
   <a class="back" href="../">← Le calendrier</a>
   <header><span class="day">20 déc.</span><h1>Ninja du 15e</h1></header>
-  <p class="lead">Un Fruit Ninja de papier : les copains volent, tu tranches. Sauf Clem !</p>
-  <div class="hud"><span><b>Têtes</b><span id="score">0 / 40</span></span><span><b>Vies</b><span id="lives">❤❤❤</span></span><span><b>Record</b><span id="best">0</span></span></div>
+  <p class="lead">Un Fruit Ninja de papier infini : les copains volent, tu tranches. Sauf Clem !</p>
+  <div class="hud"><span><b>Têtes</b><span id="score">0</span></span><span><b>Vies</b><span id="lives">❤❤❤</span></span><span><b>Record</b><span id="best">0</span></span></div>
   <div class="game" id="game"><canvas id="c" width="480" height="720" aria-label="Jeu : Ninja du 15e"></canvas></div>
   <p class="help">Glisse le doigt (ou la souris) pour trancher. Ne laisse pas tomber les copains, et surtout ne touche pas à Clem !</p>
 </div>
 
-<div class="over" id="start"><div><h2>Ninja du 15e</h2><p>Lisa, Wen, Cla, Ben et Hub traversent le ciel du 15e. <b>Tranche leurs têtes</b> d'un coup de lame (en papier, rassure-toi) avant qu'elles retombent. Mais <b>pas celle de Clem</b> ! Les baguettes dorées donnent des bonus. Tranche <b>40 têtes</b> avec 3 vies.</p><button id="go" type="button">Aiguiser la lame</button></div></div>
+<div class="over" id="start"><div><h2>Ninja du 15e</h2><p>Lisa, Wen, Cla, Ben et Hub traversent le ciel du 15e. <b>Tranche leurs têtes</b> d'un coup de lame (en papier, rassure-toi) avant qu'elles retombent. Mais <b>pas celle de Clem</b> ! Les baguettes dorées donnent des bonus. Le jeu est <b>infini</b> : ça accélère, une vie bonus tous les 30 têtes. Bats le record !</p><button id="go" type="button">Aiguiser la lame</button></div></div>
 <div class="over" id="lose"><div>
   <div class="cry"><img class="cryHead" alt="Clem qui pleure"><i></i><i></i><i></i><i></i></div>
   <h2 id="loseTitle">Lame émoussée…</h2>
@@ -101,27 +101,27 @@ let best=0;function loadBest(key){try{best=+localStorage.getItem(key)||0}catch(e
 function saveBest(key,v){if(v>best){best=v;try{localStorage.setItem(key,v)}catch(e){}return true}return false}
 
 
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');const W=480,Hh=720,GOAL=40,BK='clem20-best',R0=46;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');const W=480,Hh=720,GOAL=60,BK='clem20-best',R0=46;
 loadBest(BK);document.getElementById('best').textContent=best;
 let S,run=false,raf,last;
 const FR=['f1','f2','f3','f4','f5'];
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function reset(){S={o:[],halves:[],bits:[],pops:[],trail:[],score:0,lives:3,t:0,wave:1,flash:0,shake:0,slow:0,combo:0,n:0,q:[]};hud()}
-function hud(){document.getElementById('score').textContent=S.score+' / '+GOAL;document.getElementById('lives').textContent='❤'.repeat(S.lives)+'♡'.repeat(3-S.lives)}
+function reset(){S={o:[],halves:[],bits:[],pops:[],trail:[],score:0,lives:3,t:0,wave:1,flash:0,shake:0,slow:0,combo:0,n:0,q:[],mile:0};hud()}
+function hud(){document.getElementById('score').textContent=S.score;document.getElementById('lives').textContent='❤'.repeat(S.lives)+'♡'.repeat(3-S.lives)}
 function pop(x,y,txt,col='#e2523a'){S.pops.push({x,y,t:0,txt,col})}
-function launch(kind){const lvl=Math.min(1,S.score/GOAL);const x=rnd(70,W-70),tx=rnd(110,W-110);const h=rnd(430,640)*(1+lvl*.08);const g=900*(1+lvl*.3);
+function launch(kind){const lvl=Math.min(1,S.score/GOAL),ex=Math.min(1,Math.max(0,(S.score-GOAL)/120));const x=rnd(70,W-70),tx=rnd(110,W-110);const h=rnd(430,640)*(1+lvl*.08);const g=900*(1+lvl*.3+ex*.25);
   const vy=-Math.sqrt(2*g*h),T=-2*vy/g;const vx=(tx-x)/T;
   S.o.push({kind,k:kind==='f'?FR[Math.floor(Math.random()*5)]:kind==='c'?'clem':'bag',x,y:Hh+50,vx,vy,g,rot:0,vr:rnd(-3,3),cut:false,id:S.n++})}
-function spawnWave(){const lvl=Math.min(1,S.score/GOAL);let n=1+Math.floor(Math.random()*(2+lvl*2.2));if(S.score<4)n=Math.min(n,2);let clem=false;
-  for(let i=0;i<n;i++){let kind='f';const r=Math.random();if(!clem&&S.score>=3&&r<.17+lvl*.08){kind='c';clem=true}else if(r>.94)kind='b';S.q.push({t:i*.16,kind})}
-  S.wave=Math.max(.65,1.5-lvl*.8)+rnd(0,.5)}
+function spawnWave(){const lvl=Math.min(1,S.score/GOAL),ex=Math.min(1,Math.max(0,(S.score-GOAL)/120));let n=1+Math.floor(Math.random()*(2+lvl*2.2+ex*2));if(S.score<4)n=Math.min(n,2);let clem=false;
+  for(let i=0;i<n;i++){let kind='f';const r=Math.random();if(!clem&&S.score>=3&&r<.17+lvl*.08+ex*.05){kind='c';clem=true}else if(r>.94)kind='b';S.q.push({t:i*.16,kind})}
+  S.wave=Math.max(.5,1.5-lvl*.8-ex*.2)+rnd(0,.5-ex*.2)}
 function sliceObj(o,ang){o.cut=true;const im=o.kind==='b'?null:IM[o.k];
   for(const side of [0,1])S.halves.push({o,side,ang,x:o.x,y:o.y,vx:o.vx+(side?1:-1)*Math.cos(ang+Math.PI/2)*170,vy:o.vy*.4+(side?1:-1)*Math.sin(ang+Math.PI/2)*170-60,rot:o.rot,vr:o.vr+(side?1:-1)*4,t:0,g:o.g});
   for(let i=0;i<14;i++)S.bits.push({x:o.x,y:o.y,vx:rnd(-260,260),vy:rnd(-320,60),t:0,c:['#fff','#ffd640','#e2523a','#50aae6'][i%4],r:rnd(4,9),rot:rnd(0,6)});
   if(o.kind==='c'){S.lives--;S.flash=.5;S.shake=.4;pop(o.x,o.y-40,'AÏE, CLEM !','#c0392b');S.combo=0;hud();if(S.lives<=0)end("Tu as tranché Clem !")}
   else if(o.kind==='b'){S.score+=3;pop(o.x,o.y-40,'BAGUETTE +3 !','#d89a30');S.slow=2.2;hud();checkWin()}
   else{S.score++;S.combo++;pop(o.x,o.y-40,['Zip !','Swoosh !','Hop !',NAMES[o.k]+' !'][S.n%4],'#e2523a');hud();checkWin()}}
-function checkWin(){if(S.score>=GOAL&&run){run=false;saveBest(BK,S.score);document.getElementById('best').textContent=best;setTimeout(()=>win(`40 têtes tranchées sans toucher à Clem… Les copains te pardonneront à l'apéro !`),500)}}
+function checkWin(){const m=Math.floor(S.score/30);if(m>S.mile){S.mile=m;if(S.lives<3){S.lives++;hud();pop(W/2,260,'VIE BONUS !','#2f8f5b')}else pop(W/2,260,S.score+' têtes !','#1f4a9c')}if(S.score>best){best=S.score;document.getElementById('best').textContent=best}}
 function cutSeg(x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy);if(len<6)return 0;const ang=Math.atan2(dy,dx);let c=0;
   for(const o of S.o){if(o.cut)continue;const px=o.x-x0,py=o.y-y0,u=Math.max(0,Math.min(1,(px*dx+py*dy)/(len*len)));const cx=x0+dx*u-o.x,cy=y0+dy*u-o.y;
     if(Math.hypot(cx,cy)<R0+6){sliceObj(o,ang);c++}}return c}
@@ -158,7 +158,7 @@ function draw(){if(!bgc)bg();ctx.save();if(S.shake>0)ctx.translate(Math.sin(S.t*
   ctx.restore()}
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(run)step(dt);draw();raf=requestAnimationFrame(loop)}
 function start(){reset();show(null);run=true}
-function end(why){run=false;const rec=saveBest(BK,S.score);document.getElementById('best').textContent=best;setTimeout(()=>lose('Lame émoussée…',`${why} ${S.score} tête${S.score>1?'s':''} tranchée${S.score>1?'s':''}.${rec?' Nouveau record !':''}`),300)}
+function end(why){run=false;const rec=saveBest(BK,S.score);document.getElementById('best').textContent=best;setTimeout(()=>lose(rec?'Nouveau record !':'Lame émoussée…',`${why} ${S.score} tête${S.score>1?'s':''} tranchée${S.score>1?'s':''}.${rec?' Record battu, bravo !':' Record à battre : '+best+'.'}`),300)}
 ['go','retry','again'].forEach(id=>document.getElementById(id).addEventListener('click',start));
 let pd=false,lp=null,swc=0;
 function pt(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*Hh/r.height}}
