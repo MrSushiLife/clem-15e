@@ -24,5 +24,7 @@ Une case par jour jusqu'à Noël pour convaincre Clem de venir habiter dans le 1
 - Case 20 : Ninja du 15e (Fruit Ninja infini avec les têtes des copains, sauf Clem ; record à battre)
 - Case 21 : Le pont de verre (dalles qui se brisent, retenir le chemin)
 - Case 22 : vidéo, emménagement de Clem et Lisa (dentifrice, PQ, super-héros, cockers, apéro)
+- Case 23 : Puissance 4 (Clem contre Lisa bot ou à deux)
+- Case 24 : grand final, vidéo de Noël + vrai bouton OUI
 
 #Clem&Lisa15e

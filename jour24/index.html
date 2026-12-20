@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case 24 · Joyeux Noël, Clem</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dcc49c;color:#2b211a;font:16px/1.5 Poppins,system-ui,sans-serif;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.5px);background-size:7px 7px}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 30px;text-align:center}
+.back{display:block;text-align:left;color:#2b211a;font-weight:600;text-decoration:none;margin-bottom:8px}
+.day{display:inline-block;background:#e2523a;color:#fff;font-weight:800;border-radius:14px;padding:6px 14px;box-shadow:4px 5px 0 rgba(40,25,10,.3);transform:rotate(-3deg)}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.05;margin:10px 0 14px}
+video{width:100%;max-height:78vh;border-radius:18px;box-shadow:8px 10px 0 rgba(40,25,10,.3);background:#000}
+p{font-weight:600;opacity:.8}
+h2{font-size:clamp(24px,6vw,34px);margin:18px 0 10px}.btns{display:flex;gap:12px;justify-content:center;align-items:center;min-height:90px;margin:10px 0}
+button,.btns a{font:800 22px Poppins,sans-serif;border:0;border-radius:18px;padding:16px 26px;color:#2b211a;background:#fff;box-shadow:5px 6px 0 rgba(40,25,10,.3);text-decoration:none;cursor:pointer}
+#oui{background:#ffd640;font-size:34px;padding:20px 40px;animation:p 1s infinite alternate}@keyframes p{to{transform:scale(1.08)}}
+#non{position:relative;transition:transform .15s}#win .btns a{background:#ffd640}.conf{position:fixed;top:-10px;width:10px;height:14px;animation:f linear forwards;z-index:50}@keyframes f{to{transform:translateY(110vh) rotate(720deg)}}
+</style></head><body>
+<div class="wrap">
+<a class="back" href="../">← Le calendrier</a>
+<span class="day">24 déc.</span>
+<h1>Joyeux Noël, Clem !</h1>
+<video src="noel-15e.mp4" controls playsinline preload="metadata"></video>
+<div id="q" hidden><h2>Clem, veux-tu venir dans le 15e ?</h2>
+<div class="btns"><button id="oui" type="button">OUI !</button><button id="non" type="button">non</button></div><p id="msg"></p></div>
+<div id="win" hidden><h2>ENFIN !!! 🎉</h2><p>Bienvenue dans le 15e, Clem ! Préviens la bande :</p><div class="btns"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="sms">SMS</a></div><p>#Clem&amp;Lisa15e</p></div>
+</div>
+<script>{const v=document.querySelector('video'),q=document.getElementById('q'),non=document.getElementById('non'),oui=document.getElementById('oui'),msg=document.getElementById('msg');
+const T=['Raté !','Même pas en rêve','Trop lent','Le NON est en grève','Ligne 12, direction OUI','Les cockers disent oui','Allez, clique OUI'];let n=0;
+const open=()=>{q.hidden=false};v.addEventListener('ended',open);v.addEventListener('play',()=>setTimeout(open,20000));
+function flee(e){e.preventDefault&&e.preventDefault();n++;const r=document.querySelector('.wrap').getBoundingClientRect();const x=(Math.random()-.5)*Math.min(260,r.width-120),y=(Math.random()-.5)*160;non.style.transform='translate('+x+'px,'+y+'px) scale('+Math.max(.4,1-n*.08)+')';msg.textContent=T[n%T.length]}
+['pointerenter','pointerdown','touchstart','click'].forEach(ev=>non.addEventListener(ev,flee,{passive:false}));
+oui.addEventListener('click',()=>{q.hidden=true;document.getElementById('win').hidden=false;const cs=['#e2523a','#ffd640','#50aae6','#78c878','#e678c8','#fff'];for(let i=0;i<140;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%6];c.style.animationDuration=(2.2+Math.random()*2.4)+'s';c.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}
+const t=encodeURIComponent('OUI !!! Je viens dans le 15e ! #Clem&Lisa15e');document.getElementById('wa').href='https://wa.me/?text='+t;document.getElementById('sms').href='sms:?&body='+t;try{localStorage.setItem('clem-oui','1')}catch(e){}});}</script>
+<div id="lockAv" style="position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:#dcc49c;color:#2b211a;z-index:99;font-family:Poppins,system-ui,sans-serif"><div><h2 style="font-size:40px;margin:0 0 8px">Pas si vite !</h2><p>Cette case s'ouvre le 22 décembre à 7h.</p><p><a href="../" style="color:#2b211a">Retour au calendrier</a></p></div></div>
+<script>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(Date.now()-7*36e5)).map(x=>[x.type,+x.value||0]));if(!(p.year>2026||(p.year===2026&&p.month===12&&p.day>=24)||location.hash==='#preview'))document.getElementById('lockAv').style.display='grid'}</script>
+</body></html>
